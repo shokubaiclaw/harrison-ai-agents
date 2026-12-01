@@ -14,6 +14,7 @@
       }
     })();
   </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="stylesheet" href="../styles.css" />
   <script src="../main.js" defer></script>
 
@@ -326,9 +327,9 @@
 
           <div class="media-9x16-frame">
             <img
+              id="academy-hero-9x16"
               src="Harrison_Academy_Dark_9x16.jpg"
-              alt="Harrison AI Academy 9:16 Key Art"
-              class="theme-brand-9x16" />
+              alt="Harrison AI Academy 9:16 Key Art" />
             <div class="media-9x16-caption">Harrison AI Academy • 3-Tier Enclave</div>
           </div>
         </div>
@@ -935,5 +936,33 @@
 
     </main>
   </div>
+
+  <!-- Direct Theme-Sync Controller for Academy 9:16 Hero Art (isolated from main.js Agents overwrite) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const academyHeroImg = document.getElementById('academy-hero-9x16');
+
+      function updateAcademyHeroImage() {
+        if (!academyHeroImg) return;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const nextSrc = isLight
+          ? 'Harrison_Academy_Light_9x16.jpg'
+          : 'Harrison_Academy_Dark_9x16.jpg';
+        if (academyHeroImg.getAttribute('src') !== nextSrc) {
+          academyHeroImg.setAttribute('src', nextSrc);
+        }
+      }
+
+      updateAcademyHeroImage();
+
+      const themeObserver = new MutationObserver(() => {
+        updateAcademyHeroImage();
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    });
+  </script>
 </body>
 </html>

@@ -42,18 +42,18 @@
             </div>
           </div>
 
-          <!-- 9:16 Portrait Animated Logo Video (Auto-switches Dark/Light via main.js) -->
+          <!-- 9:16 Portrait Animated Logo Video (Direct MutationObserver sync, isolated from main.js triple-init) -->
           <div class="media-9x16-frame">
             <video
-              class="theme-brand-video"
+              id="agents-hero-video"
+              data-dark-src="Harrison_Agents_Dark_9x16_Animated.mp4"
+              data-light-src="Harrison_Agents_Light_9x16_Animated.mp4"
               src="Harrison_Agents_Dark_9x16_Animated.mp4"
               poster="Harrison_Agents_Dark_9x16.jpg"
-              preload="auto"
               autoplay
               loop
               muted
               playsinline
-              webkit-playsinline
               controls>
             </video>
             <div class="media-9x16-caption">Harrison AI Agents • Official Crest</div>
@@ -126,15 +126,13 @@
 
         <div class="media-9x16-frame" style="max-width: 260px;">
           <video
+            src="determinism/Determinism_Paradox_3D_Book_Animated.mp4"
             poster="determinism/Determinism_Paradox_3D_Book_Mockup.jpg"
-            preload="auto"
             autoplay
             loop
             muted
             playsinline
-            webkit-playsinline
             controls>
-            <source src="determinism/Determinism_Paradox_3D_Book_Animated.mp4" type="video/mp4" />
           </video>
           <div class="media-9x16-caption">The Determinism Paradox • First Edition</div>
         </div>
@@ -218,68 +216,52 @@
     </main>
   </div>
 
-  <!-- Reliable Autoplay & Theme Pre-Sync Bootstrap for Root Videos -->
   <script>
-    (function() {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const heroVideo = document.querySelector('.theme-brand-video');
-      if (heroVideo && isLight) {
-        heroVideo.setAttribute('poster', 'Harrison_Agents_Light_9x16.jpg');
-        heroVideo.setAttribute('src', 'Harrison_Agents_Light_9x16_Animated.mp4');
-      }
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroVideo = document.getElementById('agents-hero-video');
 
-      const videos = Array.from(document.querySelectorAll('video[autoplay]'));
+      function updateAgentsHeroVideo() {
+        if (!heroVideo) return;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const nextVideo = isLight
+          ? 'Harrison_Agents_Light_9x16_Animated.mp4'
+          : 'Harrison_Agents_Dark_9x16_Animated.mp4';
+        const nextPoster = isLight
+          ? 'Harrison_Agents_Light_9x16.jpg'
+          : 'Harrison_Agents_Dark_9x16.jpg';
 
-      function tryPlay(video) {
-        if (!video) return;
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-        video.setAttribute('muted', '');
-        video.setAttribute('playsinline', '');
-        video.setAttribute('webkit-playsinline', '');
-
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
+        if (heroVideo.getAttribute('poster') !== nextPoster) {
+          heroVideo.setAttribute('poster', nextPoster);
         }
-      }
-
-      videos.forEach(video => {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-
-        video.addEventListener('loadeddata', () => tryPlay(video));
-        video.addEventListener('canplay', () => tryPlay(video));
-
-        if (video.readyState >= 2) {
-          tryPlay(video);
-        } else {
-          video.load();
+        if (heroVideo.getAttribute('src') !== nextVideo) {
+          heroVideo.setAttribute('src', nextVideo);
+          heroVideo.load();
         }
-      });
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && entry.target.paused) {
-              tryPlay(entry.target);
-            }
-          });
-        }, { threshold: 0.25 });
-
-        videos.forEach(video => observer.observe(video));
+        heroVideo.muted = true;
+        heroVideo.defaultMuted = true;
+        heroVideo.playsInline = true;
+        heroVideo.play().catch(() => {});
       }
 
-      const resumeOnInteraction = () => {
-        videos.forEach(video => {
-          if (video.paused) tryPlay(video);
+      if (heroVideo) {
+        heroVideo.addEventListener('canplay', () => {
+          if (heroVideo.paused) {
+            heroVideo.muted = true;
+            heroVideo.play().catch(() => {});
+          }
         });
-      };
-      window.addEventListener('pointerdown', resumeOnInteraction, { once: true, passive: true });
-      window.addEventListener('touchstart', resumeOnInteraction, { once: true, passive: true });
-    })();
+      }
+
+      updateAgentsHeroVideo();
+
+      const themeObserver = new MutationObserver(() => {
+        updateAgentsHeroVideo();
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    });
   </script>
 </body>
 </html>

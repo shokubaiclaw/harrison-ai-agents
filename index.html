@@ -48,10 +48,12 @@
               class="theme-brand-video"
               src="Harrison_Agents_Dark_9x16_Animated.mp4"
               poster="Harrison_Agents_Dark_9x16.jpg"
+              preload="auto"
               autoplay
               loop
               muted
               playsinline
+              webkit-playsinline
               controls>
             </video>
             <div class="media-9x16-caption">Harrison AI Agents • Official Crest</div>
@@ -124,13 +126,15 @@
 
         <div class="media-9x16-frame" style="max-width: 260px;">
           <video
-            src="determinism/Determinism_Paradox_3D_Book_Animated.mp4"
             poster="determinism/Determinism_Paradox_3D_Book_Mockup.jpg"
+            preload="auto"
             autoplay
             loop
             muted
             playsinline
+            webkit-playsinline
             controls>
+            <source src="determinism/Determinism_Paradox_3D_Book_Animated.mp4" type="video/mp4" />
           </video>
           <div class="media-9x16-caption">The Determinism Paradox • First Edition</div>
         </div>
@@ -213,6 +217,69 @@
       <harrison-footer-cta></harrison-footer-cta>
     </main>
   </div>
+
+  <!-- Reliable Autoplay & Theme Pre-Sync Bootstrap for Root Videos -->
+  <script>
+    (function() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const heroVideo = document.querySelector('.theme-brand-video');
+      if (heroVideo && isLight) {
+        heroVideo.setAttribute('poster', 'Harrison_Agents_Light_9x16.jpg');
+        heroVideo.setAttribute('src', 'Harrison_Agents_Light_9x16_Animated.mp4');
+      }
+
+      const videos = Array.from(document.querySelectorAll('video[autoplay]'));
+
+      function tryPlay(video) {
+        if (!video) return;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+
+      videos.forEach(video => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
+        video.addEventListener('loadeddata', () => tryPlay(video));
+        video.addEventListener('canplay', () => tryPlay(video));
+
+        if (video.readyState >= 2) {
+          tryPlay(video);
+        } else {
+          video.load();
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && entry.target.paused) {
+              tryPlay(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+
+        videos.forEach(video => observer.observe(video));
+      }
+
+      const resumeOnInteraction = () => {
+        videos.forEach(video => {
+          if (video.paused) tryPlay(video);
+        });
+      };
+      window.addEventListener('pointerdown', resumeOnInteraction, { once: true, passive: true });
+      window.addEventListener('touchstart', resumeOnInteraction, { once: true, passive: true });
+    })();
+  </script>
 </body>
 </html>
-

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Onboarding &amp; Technical Ingestion Portal | Harrison AI Agents</title>
-  <meta name="description" content="Secure client intake form for domain registration, GitHub web hosting, custom email, and Instagram social setup." />
+  <title>AI_Ops Client Onboarding &amp; Technical Ingestion Portal | Harrison AI Agents</title>
+  <meta name="description" content="AI_Ops-aligned client intake portal for domain registration, flat-root GitHub Pages architecture, brand palette extraction, email routing, and social onboarding." />
   <style>
     :root {
       --bg-main: #0D0D0D;
@@ -13,12 +13,14 @@
       --accent-gold: #C5A059;
       --accent-gold-hover: #D4AF37;
       --accent-crimson: #B8232C;
-      --text-primary: #FFFFFF;
-      --text-secondary: #A9A9A9;
-      --border-color: rgba(197, 160, 89, 0.25);
+      --accent-green: #2E7D32;
+      --text-primary: #F4F5F7;
+      --text-secondary: #A9B0BC;
+      --border-color: rgba(197, 160, 89, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.1);
       --radius-sm: 6px;
       --radius-md: 10px;
-      --max-width: 840px;
+      --max-width: 900px;
     }
 
     * {
@@ -32,7 +34,7 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem 3rem;
       min-height: 100vh;
     }
 
@@ -42,73 +44,91 @@
       background: var(--surface-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
     .portal-header {
       background: linear-gradient(135deg, #15171C 0%, #1E2129 100%);
-      padding: 2rem 2rem 1.5rem;
+      padding: 1.75rem 2rem 1.4rem;
       border-bottom: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    .portal-header img {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      border: 1px solid var(--accent-gold);
-      object-fit: cover;
-      margin-bottom: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
     .portal-header h1 {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .portal-header p {
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .header-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .autosave-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      background: rgba(197, 160, 89, 0.1);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
     }
 
     /* Progress Stepper */
     .stepper-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.32);
       border-bottom: 1px solid var(--border-color);
     }
 
     .step-indicator {
       padding: 0.9rem 0.5rem;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--text-secondary);
+      border: none;
       border-bottom: 3px solid transparent;
+      background: transparent;
+      cursor: pointer;
       transition: all 0.2s ease;
+    }
+
+    .step-indicator:hover {
+      color: var(--text-primary);
     }
 
     .step-indicator.active {
       color: var(--accent-gold);
       border-bottom-color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.05);
+      background: rgba(197, 160, 89, 0.07);
     }
 
     .step-indicator.completed {
       color: var(--text-primary);
-      border-bottom-color: #2E7D32;
+      border-bottom-color: var(--accent-green);
     }
 
-    /* Form Body & Sections */
+    /* Form Body */
     .form-body {
-      padding: 2rem;
+      padding: 1.75rem 2rem 2rem;
     }
 
     .form-section {
@@ -117,7 +137,7 @@
 
     .form-section.active {
       display: block;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.25s ease;
     }
 
     @keyframes fadeIn {
@@ -126,33 +146,30 @@
     }
 
     h2.section-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--accent-gold);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     p.section-desc {
       color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      margin-bottom: 1.4rem;
     }
 
     .form-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.38rem;
       color: var(--text-primary);
     }
 
@@ -162,19 +179,43 @@
     select,
     textarea {
       width: 100%;
-      padding: 0.75rem 0.9rem;
+      padding: 0.7rem 0.85rem;
       background: var(--surface-elevated);
-      border: 1px solid rgba(197, 160, 89, 0.2);
+      border: 1px solid rgba(197, 160, 89, 0.22);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-family: inherit;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--accent-gold);
-      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.15);
+      box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.16);
+    }
+
+    input.field-error,
+    select.field-error,
+    textarea.field-error {
+      border-color: var(--accent-crimson);
+      box-shadow: 0 0 0 2px rgba(184, 35, 44, 0.22);
+    }
+
+    .inline-error-banner {
+      display: none;
+      background: rgba(184, 35, 44, 0.15);
+      border: 1px solid var(--accent-crimson);
+      color: #FFD6D8;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .inline-error-banner.visible {
+      display: block;
     }
 
     .helper-text {
@@ -195,65 +236,181 @@
       }
     }
 
-    /* Interactive Color Eyedropper Studio */
+    /* Decoupled Interactive Color Eyedropper Studio */
     .color-studio {
       background: var(--surface-elevated);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      padding: 1.25rem;
-      margin-top: 0.5rem;
+      padding: 1.15rem;
+      margin-top: 0.45rem;
     }
 
-    .canvas-dropzone {
-      border: 2px dashed rgba(197, 160, 89, 0.4);
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .studio-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .canvas-stage {
+      border: 2px dashed rgba(197, 160, 89, 0.38);
       border-radius: var(--radius-sm);
-      padding: 1.5rem;
+      padding: 1.25rem;
       text-align: center;
-      background: rgba(0, 0, 0, 0.2);
-      cursor: pointer;
+      background: rgba(0, 0, 0, 0.28);
       position: relative;
-      overflow: hidden;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .canvas-dropzone:hover {
+    .canvas-stage.drag-over {
       border-color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.05);
+      background: rgba(197, 160, 89, 0.08);
     }
 
-    canvas {
+    .canvas-stage.has-image {
+      border-style: solid;
+      border-color: var(--border-subtle);
+      padding: 0.75rem;
+    }
+
+    .dropzone-prompt {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: block;
+      padding: 0.5rem;
+    }
+
+    #image-canvas {
       max-width: 100%;
+      max-height: 300px;
+      width: auto;
       height: auto;
       display: none;
       margin: 0 auto;
       border-radius: 4px;
       cursor: crosshair;
+      background: repeating-conic-gradient(#262a33 0% 25%, #1a1d24 0% 50%) 50% / 16px 16px;
     }
 
-    .swatch-display-row {
+    .hover-readout {
+      display: none;
+      margin-top: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .hover-readout.active {
+      display: inline-flex;
+    }
+
+    .mini-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: inline-block;
+    }
+
+    .swatch-controls-row {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr auto;
+      gap: 0.6rem;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .swatch-controls-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .native-color-input {
+      width: 44px;
+      height: 40px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--surface-card);
+      cursor: pointer;
+    }
+
+    .palette-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .palette-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .palette-chip button {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1;
+      padding-left: 0.15rem;
+    }
+
+    .palette-chip button:hover {
+      color: #FF6B72;
+    }
+
+    /* Checkbox Row */
+    .checkbox-inline {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
     }
 
-    .live-swatch {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid #FFFFFF;
-      background: #C5A059;
-      display: inline-block;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    .checkbox-inline input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-gold);
     }
 
-    /* Action Button Bar */
+    /* Buttons */
     .btn-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 2rem;
-      padding-top: 1.25rem;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.15rem;
       border-top: 1px solid var(--border-color);
     }
 
@@ -261,27 +418,33 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 1.5rem;
+      gap: 0.4rem;
+      padding: 0.68rem 1.2rem;
       border-radius: var(--radius-sm);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      border: none;
-      transition: background 0.2s ease, transform 0.1s ease;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
     }
 
     .btn:active {
       transform: translateY(1px);
     }
 
+    .btn-sm {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.76rem;
+    }
+
     .btn-secondary {
-      background: var(--surface-elevated);
+      background: var(--surface-card);
       color: var(--text-primary);
-      border: 1px solid var(--border-color);
+      border-color: var(--border-color);
     }
 
     .btn-secondary:hover {
-      background: #282C37;
+      background: #252934;
     }
 
     .btn-primary {
@@ -294,7 +457,7 @@
     }
 
     .btn-success {
-      background: #2E7D32;
+      background: var(--accent-green);
       color: #FFFFFF;
     }
 
@@ -302,13 +465,13 @@
       background: #388E3C;
     }
 
-    /* Export Results Modal / Screen */
+    /* Export Panel */
     .export-panel {
       display: none;
       background: var(--surface-elevated);
       border: 1px solid var(--accent-gold);
       border-radius: var(--radius-md);
-      padding: 1.75rem;
+      padding: 1.5rem;
       margin-top: 1.5rem;
     }
 
@@ -316,11 +479,25 @@
       display: block;
     }
 
+    .export-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      max-height: 240px;
+      overflow: auto;
+      background: #0D0F14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      margin: 0.85rem 0 1.1rem;
+    }
+
     .export-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
+      gap: 0.65rem;
     }
   </style>
 </head>
@@ -328,393 +505,882 @@
 
   <div class="portal-container">
     <div class="portal-header">
-      <h1>Client Onboarding &amp; Ingestion</h1>
-      <p>Harrison AI Agents // Turnkey Domain, Web Hosting, Email &amp; Social Setup</p>
+      <div>
+        <h1>AI_Ops Client Onboarding &amp; Ingestion</h1>
+        <p>Harrison AI Agents // Turnkey Static Web, Domain, Brand Tokens &amp; Handoff Generator</p>
+      </div>
+      <div class="header-meta-actions">
+        <span class="autosave-pill" id="autosave-status">Draft Synced</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-form-btn">Reset Form</button>
+      </div>
     </div>
 
-    <!-- 3-Stage Progress Stepper -->
-    <div class="stepper-bar">
-      <div class="step-indicator active" id="indicator-1">1. Domain &amp; Web Setup</div>
-      <div class="step-indicator" id="indicator-2">2. Custom Email &amp; 2FA</div>
-      <div class="step-indicator" id="indicator-3">3. Social &amp; Assets</div>
+    <!-- 3-Stage Clickable Progress Stepper -->
+    <div class="stepper-bar" role="tablist" aria-label="Onboarding Stages">
+      <button type="button" class="step-indicator active" id="indicator-1" data-step="1">1. Architecture &amp; Brand</button>
+      <button type="button" class="step-indicator" id="indicator-2" data-step="2">2. Email &amp; Contact</button>
+      <button type="button" class="step-indicator" id="indicator-3" data-step="3">3. Assets &amp; AI_Ops Export</button>
     </div>
 
     <div class="form-body">
-      <form id="client-intake-form">
+      <div class="inline-error-banner" id="error-banner" role="alert"></div>
 
-        <!-- ================= STAGE 1: DOMAIN & WEB ================= -->
+      <form id="client-intake-form" novalidate>
+
+        <!-- ================= STAGE 1: ARCHITECTURE, DOMAIN & BRAND ================= -->
         <div class="form-section active" id="section-1">
-          <h2 class="section-title">Stage 01 // Domain Registration &amp; GitHub Web Hosting</h2>
-          <p class="section-desc">Gathers domain priorities, registrar payment protocol, brand color palette, and core business metadata.</p>
+          <h2 class="section-title">Stage 01 // Stack Lock, Domain &amp; Brand Palette</h2>
+          <p class="section-desc">Locks the real tool stack, target GitHub repo, domain priorities, exact brand hex tokens, and prohibited exclusions upfront.</p>
 
           <div class="grid-2">
             <div class="form-group">
               <label for="business-name">Official Business Name *</label>
-              <input type="text" id="business-name" placeholder="e.g., Arundel Luxe Nail Studio" required />
+              <input type="text" id="business-name" placeholder="e.g., Loftus Engineering" required />
             </div>
             <div class="form-group">
               <label for="owner-name">Primary Contact Owner *</label>
-              <input type="text" id="owner-name" placeholder="e.g., Elena Tran" required />
+              <input type="text" id="owner-name" placeholder="e.g., Principal / Owner Name" required />
             </div>
           </div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label for="domain-1">Domain Priority 1 (Primary Choice) *</label>
-              <input type="text" id="domain-1" placeholder="e.g., arundelluxenails.com" required />
+              <label for="domain-1">Primary Domain (CNAME Target) *</label>
+              <input type="text" id="domain-1" placeholder="e.g., loftuseng.com" required />
             </div>
             <div class="form-group">
-              <label for="domain-2">Domain Priority 2 (Backup Choice)</label>
-              <input type="text" id="domain-2" placeholder="e.g., arundelnailsmd.com" />
+              <label for="domain-2">Backup Domain</label>
+              <input type="text" id="domain-2" placeholder="Optional backup domain" />
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="payment-method-pref">Registrar &amp; Payment Protocol *</label>
-            <select id="payment-method-pref" required>
-              <option value="Client Direct Purchase">Client purchases directly on GoDaddy/Namecheap using their payment card</option>
-              <option value="Delegate Access Handshake">Client grants GoDaddy Delegate Access after initial domain search</option>
-              <option value="Live Onboarding Checkout">Complete registration together on 5-minute live onboarding call</option>
-            </select>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="github-repo">Target GitHub Repository *</label>
+              <input type="text" id="github-repo" placeholder="e.g., shokubaiclaw/loftuseng" required />
+            </div>
+            <div class="form-group">
+              <label for="office-location">Office City / State *</label>
+              <input type="text" id="office-location" placeholder="e.g., Crownsville, MD" required />
+            </div>
           </div>
 
-          <!-- Interactive Color Eyedropper Studio -->
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="nav-architecture">Navigation &amp; Layout Pattern</label>
+              <select id="nav-architecture">
+                <option value="Mobile-First Horizontal Menu">Mobile-First Horizontal Menu</option>
+                <option value="Compact Executive Sidebar">Compact Executive Sidebar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="theme-engine">Theme Support</label>
+              <select id="theme-engine">
+                <option value="Dark (Default) + Light Toggle">Dark (Default) + Light Toggle</option>
+                <option value="Light (Default) + Dark Toggle">Light (Default) + Dark Toggle</option>
+                <option value="Dark Only">Dark Only</option>
+                <option value="Light Only">Light Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="payment-method-pref">Registrar &amp; Payment Protocol</label>
+              <select id="payment-method-pref">
+                <option value="Client Direct Purchase">Client purchases directly on GoDaddy/Namecheap</option>
+                <option value="Delegate Access Handshake">Client grants GoDaddy Delegate Access</option>
+                <option value="Existing Domain (DNS Update Only)">Client already owns domain (DNS update only)</option>
+                <option value="Live Onboarding Checkout">Complete registration together on live call</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visual-motifs">Background Motifs &amp; Industry Focus</label>
+              <input type="text" id="visual-motifs" placeholder="e.g., Blueprints, floor plans, utility conduit schematics" />
+            </div>
+          </div>
+
+          <!-- Decoupled Interactive Color Eyedropper Studio -->
           <div class="form-group">
-            <label>Brand Color Palette (Interactive Eyedropper Studio)</label>
-            <p class="helper-text" style="margin-bottom:0.5rem;">Upload a logo or reference design image, then click anywhere on the image canvas to instantly extract and lock in precise pixel HEX color codes.</p>
-            
+            <label>Brand Color Palette (Decoupled Eyedropper Studio)</label>
+            <p class="helper-text" style="margin-bottom: 0.45rem;">Upload or drop a logo image, then click pixels directly on the canvas to sample exact HEX codes without re-opening the file dialog.</p>
+
             <div class="color-studio">
-              <div class="canvas-dropzone" id="canvas-dropzone" onclick="document.getElementById('color-img-upload').click()">
-                <span id="dropzone-label">📁 Click or Drop Reference Logo / Image Here to Extract Colors</span>
-                <input type="file" id="color-img-upload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)" />
-                <canvas id="image-canvas"></canvas>
-              </div>
-
-              <div class="swatch-display-row">
-                <span class="live-swatch" id="selected-swatch"></span>
-                <div style="flex: 1;">
-                  <label for="extracted-hex" style="margin-bottom:0.2rem; font-size:0.75rem;">Selected Pixel HEX Code</label>
-                  <input type="text" id="extracted-hex" value="#C5A059" placeholder="#HEXCODE" style="font-family: monospace; font-weight: bold;" />
+              <div class="studio-toolbar">
+                <div class="studio-toolbar-group">
+                  <button type="button" class="btn btn-secondary btn-sm" id="upload-logo-btn">Upload / Replace Image</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="clear-logo-btn" style="display: none;">Clear Image</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="browser-eyedropper-btn" style="display: none;">Screen Eyedropper</button>
                 </div>
-                <button type="button" class="btn btn-secondary" onclick="addHexToPalette()">Add to Palette</button>
+                <span class="helper-text" id="loaded-filename" style="margin-top: 0;">No reference image loaded</span>
               </div>
 
-              <div style="margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-secondary);">
-                <strong>Locked Palette:</strong> <span id="palette-chips" style="font-family: monospace; color: var(--accent-gold);">#C5A059 (Primary), #0D0D0D (Dark)</span>
+              <input type="file" id="color-img-upload" accept="image/*" style="display: none;" />
+
+              <div class="canvas-stage" id="canvas-stage">
+                <span class="dropzone-prompt" id="dropzone-prompt">Drop a logo/reference image here or click "Upload / Replace Image" above</span>
+                <canvas id="image-canvas" aria-label="Click any pixel to extract its HEX color"></canvas>
+                <div class="hover-readout" id="hover-readout">
+                  <span class="mini-swatch" id="hover-swatch"></span>
+                  <span>Hover: <strong id="hover-hex">#000000</strong> (Click canvas to select)</span>
+                </div>
+              </div>
+
+              <div class="swatch-controls-row">
+                <div>
+                  <label for="native-color-picker" style="font-size: 0.72rem;">Pick</label>
+                  <input type="color" id="native-color-picker" class="native-color-input" value="#ED1C24" />
+                </div>
+                <div>
+                  <label for="extracted-hex" style="font-size: 0.72rem;">Selected HEX</label>
+                  <input type="text" id="extracted-hex" value="#ED1C24" maxlength="7" style="font-family: monospace; font-weight: 700;" />
+                </div>
+                <div>
+                  <label for="color-role" style="font-size: 0.72rem;">Token Role</label>
+                  <select id="color-role">
+                    <option value="Primary">Primary</option>
+                    <option value="Accent">Accent</option>
+                    <option value="Dark Surface">Dark Surface</option>
+                    <option value="Light Surface">Light Surface</option>
+                    <option value="Blueprint / Secondary">Blueprint / Secondary</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="add-hex-btn" style="height: 40px;">+ Lock Color</button>
+              </div>
+
+              <div class="palette-chip-list" id="palette-chip-list" aria-live="polite"></div>
+
+              <div class="form-group" style="margin-top: 0.9rem; margin-bottom: 0;">
+                <label for="prohibited-colors" style="font-size: 0.74rem;">Prohibited Colors / Brand Exclusions</label>
+                <input type="text" id="prohibited-colors" placeholder="e.g., Zero gold/brass, zero residential landscaping imagery" />
               </div>
             </div>
           </div>
 
           <div class="btn-row" style="justify-content: flex-end;">
-            <button type="button" class="btn btn-primary" onclick="validateAndNavigate(1)">Next: Custom Email &amp; 2FA →</button>
+            <button type="button" class="btn btn-primary" id="next-1-btn">Next: Email &amp; Contact →</button>
           </div>
         </div>
 
-        <!-- ================= STAGE 2: EMAIL & 2FA ================= -->
+        <!-- ================= STAGE 2: EMAIL & CONTACT ================= -->
         <div class="form-section" id="section-2">
-          <h2 class="section-title">Stage 02 // Custom Email Account &amp; DNS Mail Routing</h2>
-          <p class="section-desc">Collects mailbox prefix, sender display name, recovery binding numbers, and signature preferences.</p>
+          <h2 class="section-title">Stage 02 // Business Contact, Email &amp; 2FA</h2>
+          <p class="section-desc">Captures public phone dispatch, optional custom domain mailbox configuration, and 2FA recovery bindings.</p>
 
           <div class="grid-2">
             <div class="form-group">
-              <label for="email-prefix">Desired Email Prefix *</label>
-              <select id="email-prefix" required>
-                <option value="info">info@yourdomain.com (General Inquiries)</option>
-                <option value="contact">contact@yourdomain.com (Front Desk)</option>
-                <option value="care">care@yourdomain.com (Service / Support)</option>
-                <option value="estimates">estimates@yourdomain.com (Sales / Quotes)</option>
-              </select>
+              <label for="public-phone">Public Business Phone *</label>
+              <input type="tel" id="public-phone" placeholder="e.g., (443) 598-6970" required />
             </div>
             <div class="form-group">
-              <label for="sender-display-name">Official Sender Display Name *</label>
-              <input type="text" id="sender-display-name" placeholder="e.g., Arundel Luxe Concierge" required />
+              <label for="recovery-phone">Owner Mobile Phone (2FA SMS)</label>
+              <input type="tel" id="recovery-phone" placeholder="Optional if same as business phone" />
             </div>
           </div>
 
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="recovery-email">Client Personal Recovery Email *</label>
-              <input type="email" id="recovery-email" placeholder="owner@gmail.com (for 2FA reset)" required />
-            </div>
-            <div class="form-group">
-              <label for="recovery-phone">Client Mobile Phone (2FA SMS) *</label>
-              <input type="tel" id="recovery-phone" placeholder="(410) 555-0192" required />
-            </div>
-          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="no-email-currently" />
+            <span>No custom business email active yet (exports as [FACT MISSING] and routes leads via phone/brief form)</span>
+          </label>
 
-          <div class="form-group">
-            <label for="inbox-arch">Inbox Architecture Preference *</label>
-            <select id="inbox-arch" required>
-              <option value="Google Workspace / Microsoft 365">Dedicated Hosted Business Mailbox (Google Workspace / M365)</option>
-              <option value="Registrar Free Forwarding">Free Domain Email Forwarding into existing personal Gmail/Yahoo inbox</option>
-            </select>
-          </div>
+          <div id="email-config-fields">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="email-prefix">Desired Email Prefix</label>
+                <select id="email-prefix">
+                  <option value="info">info@yourdomain.com (General Inquiries)</option>
+                  <option value="contact">contact@yourdomain.com (Front Desk)</option>
+                  <option value="estimates">estimates@yourdomain.com (Bids / Quotes)</option>
+                  <option value="projects">projects@yourdomain.com (Engineering / Projects)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sender-display-name">Official Sender Display Name</label>
+                <input type="text" id="sender-display-name" placeholder="e.g., Loftus Engineering Desk" />
+              </div>
+            </div>
 
-          <div class="form-group">
-            <label for="auto-responder-text">Instant Lead Auto-Responder Text</label>
-            <textarea id="auto-responder-text" rows="2" placeholder="Thank you for contacting Arundel Luxe! We received your message and will reply within 2 hours.">Thank you for contacting us! We received your inquiry and will reply shortly.</textarea>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="recovery-email">Client Personal Recovery Email</label>
+                <input type="email" id="recovery-email" placeholder="owner@gmail.com (for 2FA reset)" />
+              </div>
+              <div class="form-group">
+                <label for="inbox-arch">Inbox Architecture Preference</label>
+                <select id="inbox-arch">
+                  <option value="Google Workspace / Microsoft 365">Dedicated Hosted Mailbox (Google Workspace / M365)</option>
+                  <option value="Registrar Free Forwarding">Free Domain Email Forwarding into personal inbox</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="auto-responder-text">Instant Lead Auto-Responder Text</label>
+              <textarea id="auto-responder-text" rows="2" placeholder="Thank you for contacting us. We received your inquiry and will respond shortly."></textarea>
+            </div>
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn btn-secondary" onclick="navigateToSection(1)">← Back</button>
-            <button type="button" class="btn btn-primary" onclick="validateAndNavigate(2)">Next: Social Media &amp; Assets →</button>
+            <button type="button" class="btn btn-secondary" id="back-2-btn">← Back</button>
+            <button type="button" class="btn btn-primary" id="next-2-btn">Next: Assets &amp; AI_Ops Export →</button>
           </div>
         </div>
 
-        <!-- ================= STAGE 3: SOCIAL & ASSETS ================= -->
+        <!-- ================= STAGE 3: ASSETS, SOCIAL & AI_OPS EXPORT ================= -->
         <div class="form-section" id="section-3">
-          <h2 class="section-title">Stage 03 // Social Media Setup &amp; Reference Assets</h2>
-          <p class="section-desc">Captures Instagram handle priorities, bio copy, Google Business Profile details, and reference upload notes.</p>
+          <h2 class="section-title">Stage 03 // Media Manifest, Social &amp; Scope Notes</h2>
+          <p class="section-desc">Logs exact repo media filenames, optional social handles, and sitemap notes before compiling AI_Ops-ready handoff specs.</p>
+
+          <div class="form-group">
+            <label for="media-manifest">Exact Repo Media Filenames (One per line or comma-separated)</label>
+            <textarea id="media-manifest" rows="3" placeholder="Loftus_Logo.png&#10;Loftus_Hero_Dark.jpg&#10;Loftus_Hero_Light.jpg&#10;Loftus_Conduit_Dark.jpg&#10;Loftus_Schematic_Light.jpg"></textarea>
+          </div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label for="ig-handle-1">Instagram Handle Priority 1 *</label>
-              <input type="text" id="ig-handle-1" placeholder="@arundelluxenails" required />
+              <label for="ig-handle-1">Primary Social / Instagram Handle</label>
+              <input type="text" id="ig-handle-1" placeholder="@handle (leave blank if none)" />
             </div>
             <div class="form-group">
-              <label for="ig-handle-2">Instagram Handle Priority 2</label>
-              <input type="text" id="ig-handle-2" placeholder="@arundelluxenailsmd" />
+              <label for="ig-handle-2">Secondary / LinkedIn Handle</label>
+              <input type="text" id="ig-handle-2" placeholder="Optional backup or LinkedIn slug" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="ig-bio">Instagram Profile Bio &amp; Category *</label>
-            <textarea id="ig-bio" rows="2" placeholder="Nail Salon • Glen Burnie, MD | Autoclave Sanitized &amp; BIAB Builder Gel | Call (410) 555-0192" required></textarea>
+            <label for="ig-bio">Executive Tagline / Bio Copy *</label>
+            <textarea id="ig-bio" rows="2" placeholder="Commercial Site Development & Underground Commercial Utility Conduit | Crownsville, MD" required></textarea>
           </div>
 
           <div class="form-group">
-            <label for="reference-notes">Reference Design Elements &amp; Special Instructions</label>
-            <textarea id="reference-notes" rows="3" placeholder="List required page sections (Hero, Menu, Gallery, Reviews, Contact) and note any specific layout preferences..."></textarea>
+            <label for="reference-notes">Sitemap Pages &amp; Technical Requirements</label>
+            <textarea id="reference-notes" rows="3" placeholder="List required pages (index, services, projects, about, contact) and any special functional notes..."></textarea>
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn btn-secondary" onclick="navigateToSection(2)">← Back</button>
-            <button type="button" class="btn btn-success" onclick="generateAllExports()">Generate Portable Ingestion Package ✓</button>
+            <button type="button" class="btn btn-secondary" id="back-3-btn">← Back</button>
+            <button type="button" class="btn btn-success" id="compile-exports-btn">Compile AI_Ops Ingestion Package ✓</button>
           </div>
         </div>
 
       </form>
 
-      <!-- EXPORT RESULTS PANEL -->
-      <div class="export-panel" id="export-panel">
-        <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem;">✓ Onboarding Ingestion Package Ready</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
-          All form parameters, extracted hex palettes, and configuration instructions have been successfully compiled. Choose your export format below:
+      <!-- AI_OPS EXPORT PANEL -->
+      <div class="export-panel" id="export-panel" aria-live="polite">
+        <h3 style="color: var(--accent-gold); margin-bottom: 0.35rem;">AI_Ops Ingestion Package Ready</h3>
+        <p style="color: var(--text-secondary); font-size: 0.86rem;">
+          All missing optional values are explicitly stamped with <code>[FACT MISSING]</code> so downstream Scratchpad chats halt cleanly instead of fabricating client data.
         </p>
+
+        <pre class="export-preview" id="ai-ops-preview"></pre>
+
         <div class="export-actions">
-          <button type="button" class="btn btn-primary" onclick="downloadHtmlDossier()">Download HTML Dossier (.html)</button>
-          <button type="button" class="btn btn-secondary" onclick="downloadTextDoc()">Download Google Doc / Text Spec (.txt)</button>
-          <button type="button" class="btn btn-secondary" onclick="downloadCsvRow()">Download CRM Spreadsheet Row (.csv)</button>
+          <button type="button" class="btn btn-primary" id="copy-ai-ops-btn">Copy AI_Ops Spec</button>
+          <button type="button" class="btn btn-secondary" id="dl-txt-btn">Download Style Spec (.txt)</button>
+          <button type="button" class="btn btn-secondary" id="dl-json-btn">Download Canonical JSON (.json)</button>
+          <button type="button" class="btn btn-secondary" id="dl-csv-btn">Download Full CSV (.csv)</button>
+          <button type="button" class="btn btn-secondary" id="dl-html-btn">Download HTML Dossier (.html)</button>
         </div>
       </div>
-
     </div>
   </div>
 
   <script>
-    // --- Navigation & Stepper Logic ---
-    function navigateToSection(targetStep) {
-      document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.step-indicator').forEach(i => {
-        i.classList.remove('active', 'completed');
-      });
+    (function () {
+      const DRAFT_KEY = 'harrison_ai_ops_client_intake_v2';
+      const FACT_MISSING = '[FACT MISSING]';
 
-      document.getElementById(`section-${targetStep}`).classList.add('active');
-      
-      for (let i = 1; i <= 3; i++) {
-        const ind = document.getElementById(`indicator-${i}`);
-        if (i < targetStep) ind.classList.add('completed');
-        else if (i === targetStep) ind.classList.add('active');
+      let currentStep = 1;
+      let lockedPalette = [
+        { hex: '#ED1C24', role: 'Primary' },
+        { hex: '#000000', role: 'Dark Surface' },
+        { hex: '#FFFFFF', role: 'Light Surface' }
+      ];
+
+      // --- Utility Helpers ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
-    function validateAndNavigate(currentStep) {
-      const section = document.getElementById(`section-${currentStep}`);
-      const inputs = section.querySelectorAll('[required]');
-      let valid = true;
-      inputs.forEach(inp => {
-        if (!inp.value.trim()) {
-          valid = false;
-          inp.style.borderColor = '#B8232C';
-        } else {
-          inp.style.borderColor = 'rgba(197, 160, 89, 0.2)';
+      function escapeCsvCell(val) {
+        const s = String(val).replace(/"/g, '""');
+        return `"${s}"`;
+      }
+
+      function rgbToHex(r, g, b) {
+        return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+      }
+
+      function normalizeHex(val) {
+        const cleaned = val.trim().toUpperCase();
+        return /^#[0-9A-F]{6}$/.test(cleaned) ? cleaned : null;
+      }
+
+      function valOrMissing(id) {
+        const el = document.getElementById(id);
+        if (!el) return FACT_MISSING;
+        const v = el.value.trim();
+        return v ? v : FACT_MISSING;
+      }
+
+      function showError(msg) {
+        const banner = document.getElementById('error-banner');
+        banner.textContent = msg;
+        banner.classList.add('visible');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function clearError() {
+        const banner = document.getElementById('error-banner');
+        banner.textContent = '';
+        banner.classList.remove('visible');
+      }
+
+      // --- Stepper Navigation & Validation ---
+      function navigateToSection(step) {
+        currentStep = step;
+        clearError();
+        document.querySelectorAll('.form-section').forEach((s) => s.classList.remove('active'));
+        document.getElementById(`section-${step}`).classList.add('active');
+
+        for (let i = 1; i <= 3; i++) {
+          const ind = document.getElementById(`indicator-${i}`);
+          ind.classList.remove('active', 'completed');
+          if (i < step) ind.classList.add('completed');
+          else if (i === step) ind.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function validateStep(step) {
+        clearError();
+        const section = document.getElementById(`section-${step}`);
+        const requiredFields = section.querySelectorAll('[required]');
+        const missingLabels = [];
+
+        requiredFields.forEach((field) => {
+          if (field.disabled || field.offsetParent === null) return;
+          if (!field.value.trim()) {
+            field.classList.add('field-error');
+            const label = section.querySelector(`label[for="${field.id}"]`);
+            missingLabels.push(label ? label.textContent.replace('*', '').trim() : field.id);
+          } else {
+            field.classList.remove('field-error');
+          }
+        });
+
+        if (missingLabels.length > 0) {
+          showError(`Complete required fields before continuing: ${missingLabels.join(', ')}.`);
+          return false;
+        }
+        return true;
+      }
+
+      // --- Palette Management ---
+      function renderPaletteChips() {
+        const container = document.getElementById('palette-chip-list');
+        container.innerHTML = '';
+
+        if (lockedPalette.length === 0) {
+          const emptyNote = document.createElement('span');
+          emptyNote.className = 'helper-text';
+          emptyNote.textContent = 'No colors locked yet. Pick or sample a color and click "+ Lock Color".';
+          container.appendChild(emptyNote);
+          return;
+        }
+
+        lockedPalette.forEach((item, index) => {
+          const chip = document.createElement('span');
+          chip.className = 'palette-chip';
+
+          const swatch = document.createElement('span');
+          swatch.className = 'mini-swatch';
+          swatch.style.backgroundColor = item.hex;
+
+          const text = document.createElement('span');
+          text.textContent = `${item.hex} (${item.role})`;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', `Remove ${item.hex}`);
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => {
+            lockedPalette.splice(index, 1);
+            renderPaletteChips();
+            saveDraft();
+          });
+
+          chip.appendChild(swatch);
+          chip.appendChild(text);
+          chip.appendChild(removeBtn);
+          container.appendChild(chip);
+        });
+      }
+
+      function setSelectedColor(hex) {
+        const valid = normalizeHex(hex);
+        if (!valid) return;
+        document.getElementById('extracted-hex').value = valid;
+        document.getElementById('native-color-picker').value = valid;
+      }
+
+      // --- Decoupled Canvas Eyedropper (Zero File-Dialog Bubbling) ---
+      const fileInput = document.getElementById('color-img-upload');
+      const uploadBtn = document.getElementById('upload-logo-btn');
+      const clearBtn = document.getElementById('clear-logo-btn');
+      const stage = document.getElementById('canvas-stage');
+      const dropPrompt = document.getElementById('dropzone-prompt');
+      const canvas = document.getElementById('image-canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const hoverReadout = document.getElementById('hover-readout');
+      const hoverSwatch = document.getElementById('hover-swatch');
+      const hoverHexEl = document.getElementById('hover-hex');
+      const filenameLabel = document.getElementById('loaded-filename');
+
+      function loadImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+
+            canvas.style.display = 'block';
+            dropPrompt.style.display = 'none';
+            stage.classList.add('has-image');
+            clearBtn.style.display = 'inline-flex';
+            hoverReadout.classList.add('active');
+            filenameLabel.textContent = `Loaded: ${file.name} (${img.naturalWidth}×${img.naturalHeight}px)`;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function sampleCanvasPixel(evt) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const x = Math.min(canvas.width - 1, Math.max(0, Math.floor((evt.clientX - rect.left) * scaleX)));
+        const y = Math.min(canvas.height - 1, Math.max(0, Math.floor((evt.clientY - rect.top) * scaleY)));
+        const pixel = ctx.getImageData(x, y, 1, 1).data;
+        return rgbToHex(pixel[0], pixel[1], pixel[2]);
+      }
+
+      // Dedicated upload triggers (never attached to the canvas parent!)
+      uploadBtn.addEventListener('click', () => fileInput.click());
+      dropPrompt.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (evt) => {
+        if (evt.target.files && evt.target.files[0]) {
+          loadImageFile(evt.target.files[0]);
+          fileInput.value = '';
         }
       });
-      if (!valid) {
-        alert('Please fill out all required fields before proceeding.');
-        return;
+
+      clearBtn.addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.display = 'none';
+        dropPrompt.style.display = 'block';
+        stage.classList.remove('has-image');
+        clearBtn.style.display = 'none';
+        hoverReadout.classList.remove('active');
+        filenameLabel.textContent = 'No reference image loaded';
+      });
+
+      // Drag and drop on stage
+      stage.addEventListener('dragover', (evt) => {
+        evt.preventDefault();
+        stage.classList.add('drag-over');
+      });
+      stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));
+      stage.addEventListener('drop', (evt) => {
+        evt.preventDefault();
+        stage.classList.remove('drag-over');
+        if (evt.dataTransfer.files && evt.dataTransfer.files[0]) {
+          loadImageFile(evt.dataTransfer.files[0]);
+        }
+      });
+
+      // Canvas pixel hover & click sampling with strict stopPropagation
+      canvas.addEventListener('mousemove', (evt) => {
+        const hex = sampleCanvasPixel(evt);
+        if (!hex) return;
+        hoverSwatch.style.backgroundColor = hex;
+        hoverHexEl.textContent = hex;
+      });
+
+      canvas.addEventListener('click', (evt) => {
+        evt.preventDefault();
+        evt.stopPropagation();
+        const hex = sampleCanvasPixel(evt);
+        if (hex) setSelectedColor(hex);
+      });
+
+      // Native color picker sync
+      document.getElementById('native-color-picker').addEventListener('input', (evt) => {
+        document.getElementById('extracted-hex').value = evt.target.value.toUpperCase();
+      });
+
+      document.getElementById('extracted-hex').addEventListener('change', (evt) => {
+        const valid = normalizeHex(evt.target.value);
+        if (valid) setSelectedColor(valid);
+      });
+
+      // Optional EyeDropper API support (Chrome / Edge)
+      const eyeDropperBtn = document.getElementById('browser-eyedropper-btn');
+      if ('EyeDropper' in window) {
+        eyeDropperBtn.style.display = 'inline-flex';
+        eyeDropperBtn.addEventListener('click', async () => {
+          try {
+            const ed = new window.EyeDropper();
+            const res = await ed.open();
+            if (res && res.sRGBHex) setSelectedColor(res.sRGBHex);
+          } catch (_) {
+            // User canceled screen eyedropper
+          }
+        });
       }
-      navigateToSection(currentStep + 1);
-    }
 
-    // --- Interactive HTML5 Canvas Eyedropper Logic ---
-    let lockedPalette = ['#C5A059', '#0D0D0D', '#15171C'];
+      document.getElementById('add-hex-btn').addEventListener('click', () => {
+        const hex = normalizeHex(document.getElementById('extracted-hex').value);
+        const role = document.getElementById('color-role').value;
+        if (!hex) {
+          showError('Enter a valid 6-digit HEX code such as #ED1C24.');
+          return;
+        }
+        clearError();
+        const exists = lockedPalette.some((p) => p.hex === hex && p.role === role);
+        if (!exists) {
+          lockedPalette.push({ hex, role });
+          renderPaletteChips();
+          saveDraft();
+        }
+      });
 
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      // --- Optional Email Toggle ---
+      const noEmailCheckbox = document.getElementById('no-email-currently');
+      const emailFieldsWrap = document.getElementById('email-config-fields');
+      function syncEmailToggle() {
+        const disabled = noEmailCheckbox.checked;
+        emailFieldsWrap.style.opacity = disabled ? '0.45' : '1';
+        emailFieldsWrap.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.disabled = disabled;
+        });
+      }
+      noEmailCheckbox.addEventListener('change', () => {
+        syncEmailToggle();
+        saveDraft();
+      });
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.getElementById('image-canvas');
-          const ctx = canvas.getContext('2d');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          ctx.drawImage(img, 0, 0);
-          
-          canvas.style.display = 'block';
-          document.getElementById('dropzone-label').style.display = 'none';
+      // --- Auto-Save Draft to localStorage ---
+      const fieldIds = [
+        'business-name', 'owner-name', 'domain-1', 'domain-2', 'github-repo',
+        'office-location', 'nav-architecture', 'theme-engine', 'payment-method-pref',
+        'visual-motifs', 'prohibited-colors', 'public-phone', 'recovery-phone',
+        'email-prefix', 'sender-display-name', 'recovery-email', 'inbox-arch',
+        'auto-responder-text', 'media-manifest', 'ig-handle-1', 'ig-handle-2',
+        'ig-bio', 'reference-notes'
+      ];
 
-          // Bind canvas click for pixel color extraction
-          canvas.onclick = function(evt) {
-            const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-            const x = (evt.clientX - rect.left) * scaleX;
-            const y = (evt.clientY - rect.top) * scaleY;
-            
-            const pixel = ctx.getImageData(x, y, 1, 1).data;
-            const hex = rgbToHex(pixel[0], pixel[1], pixel[2]);
-            
-            document.getElementById('extracted-hex').value = hex;
-            document.getElementById('selected-swatch').style.backgroundColor = hex;
-          };
+      function saveDraft() {
+        const payload = {
+          fields: {},
+          noEmail: noEmailCheckbox.checked,
+          palette: lockedPalette
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function rgbToHex(r, g, b) {
-      return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
-    }
-
-    function addHexToPalette() {
-      const hex = document.getElementById('extracted-hex').value;
-      if (!lockedPalette.includes(hex)) {
-        lockedPalette.push(hex);
-        document.getElementById('palette-chips').textContent = lockedPalette.join(', ');
+        fieldIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) payload.fields[id] = el.value;
+        });
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+          const pill = document.getElementById('autosave-status');
+          pill.textContent = 'Draft Saved';
+        } catch (_) {
+          // Ignore storage error
+        }
       }
-    }
 
-    // --- Data Aggregation & Export Generators ---
-    function gatherFormData() {
-      return {
-        businessName: document.getElementById('business-name').value || 'Unspecified',
-        ownerName: document.getElementById('owner-name').value || 'Unspecified',
-        domain1: document.getElementById('domain-1').value || 'Unspecified',
-        domain2: document.getElementById('domain-2').value || 'N/A',
-        paymentPref: document.getElementById('payment-method-pref').value,
-        palette: lockedPalette.join(', '),
-        emailPrefix: document.getElementById('email-prefix').value,
-        senderName: document.getElementById('sender-display-name').value || 'Unspecified',
-        recoveryEmail: document.getElementById('recovery-email').value || 'Unspecified',
-        recoveryPhone: document.getElementById('recovery-phone').value || 'Unspecified',
-        inboxArch: document.getElementById('inbox-arch').value,
-        autoResponder: document.getElementById('auto-responder-text').value,
-        igHandle1: document.getElementById('ig-handle-1').value || 'Unspecified',
-        igHandle2: document.getElementById('ig-handle-2').value || 'N/A',
-        igBio: document.getElementById('ig-bio').value || 'Unspecified',
-        referenceNotes: document.getElementById('reference-notes').value || 'None'
-      };
-    }
+      function restoreDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+          if (payload.fields) {
+            fieldIds.forEach((id) => {
+              const el = document.getElementById(id);
+              if (el && typeof payload.fields[id] === 'string') {
+                el.value = payload.fields[id];
+              }
+            });
+          }
+          if (typeof payload.noEmail === 'boolean') {
+            noEmailCheckbox.checked = payload.noEmail;
+          }
+          if (Array.isArray(payload.palette)) {
+            lockedPalette = payload.palette;
+          }
+        } catch (_) {
+          // Ignore corrupted draft
+        }
+      }
 
-    function generateAllExports() {
-      navigateToSection(3);
-      document.getElementById('export-panel').classList.add('active');
-      document.getElementById('export-panel').scrollIntoView({ behavior: 'smooth' });
-    }
+      document.getElementById('client-intake-form').addEventListener('input', saveDraft);
+      document.getElementById('client-intake-form').addEventListener('change', saveDraft);
 
-    function downloadHtmlDossier() {
-      const data = gatherFormData();
-      const htmlContent = `<!DOCTYPE html>
+      document.getElementById('reset-form-btn').addEventListener('click', () => {
+        if (!window.confirm('Clear all entered form fields and reset the saved draft?')) return;
+        document.getElementById('client-intake-form').reset();
+        lockedPalette = [];
+        renderPaletteChips();
+        syncEmailToggle();
+        document.getElementById('export-panel').classList.remove('active');
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch (_) {}
+        navigateToSection(1);
+      });
+
+      // --- Data Aggregation & AI_Ops Export Builders ---
+      function gatherData() {
+        const noEmail = noEmailCheckbox.checked;
+        const domain1 = valOrMissing('domain-1');
+        const emailPrefix = document.getElementById('email-prefix').value;
+        const primaryEmail = noEmail
+          ? FACT_MISSING
+          : (domain1 !== FACT_MISSING ? `${emailPrefix}@${domain1}` : FACT_MISSING);
+
+        const mediaRaw = document.getElementById('media-manifest').value.trim();
+        const mediaAssets = mediaRaw
+          ? mediaRaw.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean)
+          : [];
+
+        const paletteFormatted = lockedPalette.length
+          ? lockedPalette.map((p) => `${p.hex} (${p.role})`).join(', ')
+          : FACT_MISSING;
+
+        return {
+          generatedDate: new Date().toISOString().split('T')[0],
+          businessName: valOrMissing('business-name'),
+          ownerName: valOrMissing('owner-name'),
+          domain1,
+          domain2: valOrMissing('domain-2'),
+          githubRepo: valOrMissing('github-repo'),
+          officeLocation: valOrMissing('office-location'),
+          navArchitecture: document.getElementById('nav-architecture').value,
+          themeEngine: document.getElementById('theme-engine').value,
+          paymentPref: document.getElementById('payment-method-pref').value,
+          visualMotifs: valOrMissing('visual-motifs'),
+          palette: lockedPalette,
+          paletteFormatted,
+          prohibitedColors: valOrMissing('prohibited-colors'),
+          publicPhone: valOrMissing('public-phone'),
+          recoveryPhone: valOrMissing('recovery-phone'),
+          noEmailCurrently: noEmail,
+          primaryEmail,
+          senderName: noEmail ? FACT_MISSING : valOrMissing('sender-display-name'),
+          recoveryEmail: noEmail ? FACT_MISSING : valOrMissing('recovery-email'),
+          inboxArch: noEmail ? FACT_MISSING : document.getElementById('inbox-arch').value,
+          autoResponder: noEmail ? FACT_MISSING : valOrMissing('auto-responder-text'),
+          mediaAssets,
+          mediaManifestText: mediaAssets.length ? mediaAssets.join(', ') : FACT_MISSING,
+          igHandle1: valOrMissing('ig-handle-1'),
+          igHandle2: valOrMissing('ig-handle-2'),
+          igBio: valOrMissing('ig-bio'),
+          referenceNotes: valOrMissing('reference-notes')
+        };
+      }
+
+      function buildAiOpsSpecText(d) {
+        const slug = d.businessName.replace(/[^a-zA-Z0-9]+/g, '_');
+        return [
+          `Target Filename: ${slug}_AI_Ops_Ingestion_Spec.txt`,
+          '--- START COPY ---',
+          `# Client Template: ${d.domain1}`,
+          `- Client / Brand Name: ${d.businessName}`,
+          `- Primary Owner: ${d.ownerName}`,
+          `- Office Location: ${d.officeLocation}`,
+          `- Public Phone: ${d.publicPhone}`,
+          `- Primary Email: ${d.primaryEmail}`,
+          `- GitHub Repo & Hosting: ${d.githubRepo} (main flat root, CNAME preserved)`,
+          `- Navigation & Theme Engine: ${d.navArchitecture} | ${d.themeEngine}`,
+          `- Palette & Exclusions: ${d.paletteFormatted} | Prohibited: ${d.prohibitedColors}`,
+          `- Visual Motifs: ${d.visualMotifs}`,
+          `- Live Media Assets: ${d.mediaManifestText}`,
+          `- Last Synced: ${d.generatedDate}`,
+          '',
+          '# 6-Field AI_Ops Handoff Brief',
+          `- Stage & File: Client Intake -> Pass A Architecture Lock (${d.githubRepo})`,
+          `- Locked Decisions: Zero-build flat-root HTML5/CSS3/JS; ${d.navArchitecture}; ${d.themeEngine}; Payment Protocol: ${d.paymentPref}`,
+          `- Assets Updated: ${d.mediaManifestText}`,
+          `- Open Blockers: ${d.noEmailCurrently ? 'Custom email mailbox deferred ([FACT MISSING])' : 'None'}`,
+          `- Next Stage: Run Pass A sitemap/token lock, then Pass B full file generation`,
+          `- Canon Updates Needed: Append Client Template above to Section 6 of web-architecture-manager_Style_Guide`,
+          '',
+          '# Additional Intake Parameters',
+          `- Backup Domain: ${d.domain2}`,
+          `- Recovery Phone (2FA): ${d.recoveryPhone}`,
+          `- Recovery Email (2FA): ${d.recoveryEmail}`,
+          `- Inbox Architecture: ${d.inboxArch}`,
+          `- Sender Display Name: ${d.senderName}`,
+          `- Auto-Responder: ${d.autoResponder}`,
+          `- Primary Social Handle: ${d.igHandle1}`,
+          `- Secondary Social Handle: ${d.igHandle2}`,
+          `- Executive Tagline / Bio: ${d.igBio}`,
+          `- Sitemap & Technical Notes: ${d.referenceNotes}`,
+          '--- END COPY ---'
+        ].join('\n');
+      }
+
+      function triggerDownload(content, mimeType, filename) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function compilePackage() {
+        if (!validateStep(1)) { navigateToSection(1); validateStep(1); return; }
+        if (!validateStep(2)) { navigateToSection(2); validateStep(2); return; }
+        if (!validateStep(3)) return;
+
+        const data = gatherData();
+        document.getElementById('ai-ops-preview').textContent = buildAiOpsSpecText(data);
+        const panel = document.getElementById('export-panel');
+        panel.classList.add('active');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // --- Wire Stepper & Export Buttons ---
+      document.querySelectorAll('.step-indicator').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.step);
+          if (target <= currentStep || validateStep(currentStep)) {
+            navigateToSection(target);
+          }
+        });
+      });
+
+      document.getElementById('next-1-btn').addEventListener('click', () => {
+        if (validateStep(1)) navigateToSection(2);
+      });
+      document.getElementById('back-2-btn').addEventListener('click', () => navigateToSection(1));
+      document.getElementById('next-2-btn').addEventListener('click', () => {
+        if (validateStep(2)) navigateToSection(3);
+      });
+      document.getElementById('back-3-btn').addEventListener('click', () => navigateToSection(2));
+      document.getElementById('compile-exports-btn').addEventListener('click', compilePackage);
+
+      document.getElementById('copy-ai-ops-btn').addEventListener('click', async (evt) => {
+        const text = buildAiOpsSpecText(gatherData());
+        try {
+          await navigator.clipboard.writeText(text);
+          evt.target.textContent = 'Copied to Clipboard ✓';
+          setTimeout(() => { evt.target.textContent = 'Copy AI_Ops Spec'; }, 2000);
+        } catch (_) {
+          evt.target.textContent = 'Copy Failed — Use .txt Download';
+        }
+      });
+
+      document.getElementById('dl-txt-btn').addEventListener('click', () => {
+        const d = gatherData();
+        const slug = d.businessName.replace(/[^a-zA-Z0-9]+/g, '_');
+        triggerDownload(buildAiOpsSpecText(d), 'text/plain;charset=utf-8', `${slug}_AI_Ops_Spec.txt`);
+      });
+
+      document.getElementById('dl-json-btn').addEventListener('click', () => {
+        const d = gatherData();
+        const slug = d.businessName.replace(/[^a-zA-Z0-9]+/g, '_');
+        triggerDownload(JSON.stringify(d, null, 2), 'application/json;charset=utf-8', `${slug}_AI_Ops_Spec.json`);
+      });
+
+      document.getElementById('dl-csv-btn').addEventListener('click', () => {
+        const d = gatherData();
+        const slug = d.businessName.replace(/[^a-zA-Z0-9]+/g, '_');
+        const headers = [
+          'Date', 'BusinessName', 'Owner', 'OfficeLocation', 'Domain1', 'Domain2',
+          'GitHubRepo', 'NavArchitecture', 'ThemeEngine', 'PaymentProtocol',
+          'Palette', 'ProhibitedColors', 'VisualMotifs', 'PublicPhone',
+          'RecoveryPhone', 'PrimaryEmail', 'SenderName', 'RecoveryEmail',
+          'InboxArch', 'MediaAssets', 'SocialHandle1', 'SocialHandle2',
+          'ExecutiveBio', 'ReferenceNotes'
+        ];
+        const values = [
+          d.generatedDate, d.businessName, d.ownerName, d.officeLocation, d.domain1, d.domain2,
+          d.githubRepo, d.navArchitecture, d.themeEngine, d.paymentPref,
+          d.paletteFormatted, d.prohibitedColors, d.visualMotifs, d.publicPhone,
+          d.recoveryPhone, d.primaryEmail, d.senderName, d.recoveryEmail,
+          d.inboxArch, d.mediaManifestText, d.igHandle1, d.igHandle2,
+          d.igBio, d.referenceNotes
+        ];
+        const csv = headers.map(escapeCsvCell).join(',') + '\n' + values.map(escapeCsvCell).join(',') + '\n';
+        triggerDownload(csv, 'text/csv;charset=utf-8', `${slug}_crm_row.csv`);
+      });
+
+      document.getElementById('dl-html-btn').addEventListener('click', () => {
+        const d = gatherData();
+        const slug = d.businessName.replace(/[^a-zA-Z0-9]+/g, '_');
+        const html = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Ingestion Dossier - ${data.businessName}</title></head>
-<body style="font-family:sans-serif; padding:2rem; background:#FAF7F5; color:#1C1917;">
-  <h1>Client Ingestion Dossier: ${data.businessName}</h1>
-  <hr>
-  <h3>1. Domain &amp; Web Hosting</h3>
-  <p><strong>Owner:</strong> ${data.ownerName}</p>
-  <p><strong>Primary Domain:</strong> ${data.domain1}</p>
-  <p><strong>Backup Domain:</strong> ${data.domain2}</p>
-  <p><strong>Payment Protocol:</strong> ${data.paymentPref}</p>
-  <p><strong>Brand Palette Hexes:</strong> ${data.palette}</p>
-  
-  <h3>2. Email &amp; 2FA Configuration</h3>
-  <p><strong>Primary Handle:</strong> ${data.emailPrefix}@${data.domain1}</p>
-  <p><strong>Sender Display:</strong> ${data.senderName}</p>
-  <p><strong>Recovery Email:</strong> ${data.recoveryEmail}</p>
-  <p><strong>Recovery Phone:</strong> ${data.recoveryPhone}</p>
-  <p><strong>Inbox Architecture:</strong> ${data.inboxArch}</p>
-  <p><strong>Auto-Responder:</strong> ${data.autoResponder}</p>
-
-  <h3>3. Social Media &amp; Reference Notes</h3>
-  <p><strong>Instagram Handle:</strong> ${data.igHandle1}</p>
-  <p><strong>Instagram Bio:</strong> ${data.igBio}</p>
-  <p><strong>Reference Notes:</strong> ${data.referenceNotes}</p>
+<head>
+  <meta charset="UTF-8" />
+  <title>AI_Ops Ingestion Dossier — ${escapeHtml(d.businessName)}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 2rem; background: #F6F7F9; color: #11151C; max-width: 820px; margin: 0 auto; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #C5A059; padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
+    h2 { margin-top: 1.5rem; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8A6B29; }
+    p { margin: 0.35rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Client Ingestion Dossier: ${escapeHtml(d.businessName)}</h1>
+  <p><strong>Generated:</strong> ${escapeHtml(d.generatedDate)}</p>
+  <h2>1. Stack Lock, Domain &amp; Brand Palette</h2>
+  <p><strong>Owner:</strong> ${escapeHtml(d.ownerName)}</p>
+  <p><strong>Office:</strong> ${escapeHtml(d.officeLocation)}</p>
+  <p><strong>Primary Domain:</strong> ${escapeHtml(d.domain1)} | <strong>Backup:</strong> ${escapeHtml(d.domain2)}</p>
+  <p><strong>GitHub Repo:</strong> ${escapeHtml(d.githubRepo)}</p>
+  <p><strong>Architecture:</strong> ${escapeHtml(d.navArchitecture)} | ${escapeHtml(d.themeEngine)}</p>
+  <p><strong>Payment Protocol:</strong> ${escapeHtml(d.paymentPref)}</p>
+  <p><strong>Palette:</strong> ${escapeHtml(d.paletteFormatted)}</p>
+  <p><strong>Prohibited:</strong> ${escapeHtml(d.prohibitedColors)}</p>
+  <p><strong>Visual Motifs:</strong> ${escapeHtml(d.visualMotifs)}</p>
+  <h2>2. Contact, Email &amp; 2FA</h2>
+  <p><strong>Public Phone:</strong> ${escapeHtml(d.publicPhone)} | <strong>2FA Mobile:</strong> ${escapeHtml(d.recoveryPhone)}</p>
+  <p><strong>Primary Email:</strong> ${escapeHtml(d.primaryEmail)}</p>
+  <p><strong>Sender Display:</strong> ${escapeHtml(d.senderName)} | <strong>Inbox:</strong> ${escapeHtml(d.inboxArch)}</p>
+  <p><strong>Recovery Email:</strong> ${escapeHtml(d.recoveryEmail)}</p>
+  <p><strong>Auto-Responder:</strong> ${escapeHtml(d.autoResponder)}</p>
+  <h2>3. Media Manifest &amp; Scope</h2>
+  <p><strong>Repo Media Assets:</strong> ${escapeHtml(d.mediaManifestText)}</p>
+  <p><strong>Social Handles:</strong> ${escapeHtml(d.igHandle1)} / ${escapeHtml(d.igHandle2)}</p>
+  <p><strong>Executive Tagline / Bio:</strong> ${escapeHtml(d.igBio)}</p>
+  <p><strong>Sitemap &amp; Technical Notes:</strong> ${escapeHtml(d.referenceNotes)}</p>
 </body>
 </html>`;
+        triggerDownload(html, 'text/html;charset=utf-8', `${slug}_Ingestion_Dossier.html`);
+      });
 
-      const blob = new Blob([htmlContent], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${data.businessName.replace(/\s+/g, '_')}_Ingestion_Dossier.html`;
-      a.click();
-    }
-
-    function downloadTextDoc() {
-      const data = gatherFormData();
-      const txtContent = `HARRISON AI AGENTS // CLIENT INGESTION SPECIFICATION
-==================================================
-Business Name: ${data.businessName}
-Owner Contact: ${data.ownerName}
-
-STAGE 1: DOMAIN & WEB HOSTING
-- Primary Domain: ${data.domain1}
-- Backup Domain: ${data.domain2}
-- Payment Method: ${data.paymentPref}
-- Color Palette Hexes: ${data.palette}
-
-STAGE 2: EMAIL & AUTHENTICATION
-- Primary Email: ${data.emailPrefix}@${data.domain1}
-- Sender Display Name: ${data.senderName}
-- Recovery Email: ${data.recoveryEmail}
-- Recovery Phone (2FA): ${data.recoveryPhone}
-- Inbox Architecture: ${data.inboxArch}
-- Auto-Responder Text: ${data.autoResponder}
-
-STAGE 3: SOCIAL MEDIA & ASSETS
-- Instagram Handle: ${data.igHandle1}
-- Backup Handle: ${data.igHandle2}
-- Profile Bio: ${data.igBio}
-- Reference Notes: ${data.referenceNotes}
-`;
-
-      const blob = new Blob([txtContent], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${data.businessName.replace(/\s+/g, '_')}_Spec.txt`;
-      a.click();
-    }
-
-    function downloadCsvRow() {
-      const data = gatherFormData();
-      const csvHeader = "BusinessName,Owner,Domain1,PaymentMethod,Palette,PrimaryEmail,RecoveryPhone,InstagramHandle\n";
-      const csvRow = `"${data.businessName}","${data.ownerName}","${data.domain1}","${data.paymentPref}","${data.palette}","${data.emailPrefix}@${data.domain1}","${data.recoveryPhone}","${data.igHandle1}"\n`;
-
-      const blob = new Blob([csvHeader + csvRow], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${data.businessName.replace(/\s+/g, '_')}_crm_row.csv`;
-      a.click();
-    }
+      // Initialize on load
+      restoreDraft();
+      renderPaletteChips();
+      syncEmailToggle();
+    })();
   </script>
-
 </body>
 </html>

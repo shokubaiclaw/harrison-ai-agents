@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harrison Relay | Autonomous Drive-to-Social Publishing | Harrison AI Agents</title>
+  <meta name="description" content="Harrison Relay is a deterministic Drive-to-Social publishing engine running in serverless AWS infrastructure with fail-closed brand guardrails and a live Google Calendar audit trail.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .relay-price-stack {
+      margin: 1rem 0 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .relay-price-monthly {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .relay-price-monthly span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .relay-price-setup {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+    .relay-card-featured {
+      border-color: var(--accent-gold);
+      box-shadow: var(--card-shadow);
+    }
+    .relay-scope-note {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-left: 3px solid var(--accent-gold);
+      background: var(--bg-card);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .relay-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .relay-metric-row:last-child {
+      border-bottom: none;
+    }
+    .relay-metric-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .relay-metric-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .relay-metric-val.gold {
+      color: var(--accent-gold);
+    }
+    .relay-metric-val.crimson {
+      color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <harrison-sidebar></harrison-sidebar>
+
+    <main class="main-content">
+      <section class="hero-section">
+        <div class="hero-split">
+          <div>
+            <span class="eyebrow">Autonomous Publishing Infrastructure</span>
+            <h1 class="hero-title">Harrison Relay</h1>
+            <p class="hero-tagline">
+              Deterministic Drive-to-Social publishing built for teams that want consistent Feed, Carousel, Reel, and daily Story output—without manual schedulers, off-brand slips, or bloated SaaS seat fees.
+            </p>
+            <p class="hero-quote">
+              Drop approved assets into Google Drive. Fail-closed code enforces your brand rules, publishes on schedule inside AWS, and logs every shipped post to Google Calendar.
+            </p>
+            <div class="btn-group">
+              <a href="contact.html" class="btn btn-primary">Book a 5-Minute Live Demo &rarr;</a>
+              <a href="#pricing" class="btn btn-gold">View Pricing Tiers &darr;</a>
+            </div>
+          </div>
+
+          <div class="media-9x16-frame">
+            <img src="Harrison_Relay_Control_Plane_9x16.jpg" alt="Harrison Relay Sovereign Control Plane with gold guardrail gate and crimson data conduits" loading="eager">
+            <p class="media-9x16-caption">Deterministic Guardrail Gate &bull; Serverless AWS Execution</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="eyebrow">Operational Architecture</span>
+          <h2 class="section-title">Four-Stage Drive-to-Social Pipeline</h2>
+          <p class="section-subtitle">
+            Every step runs on tools your team already owns, backed by deterministic cloud automation instead of fragile browser extensions or manual uploads.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-number">01 // DROP &amp; QUEUE</span>
+            <h3 class="card-title">Google Drive Publish Queue</h3>
+            <p>Your team already lives in Google Drive. Drop approved images, carousels, or Reels into a dedicated, brand-firewalled queue folder—zero logins to five schedulers and zero manual re-uploads.</p>
+            <ul class="card-list">
+              <li>Read-only cloud service account scoped strictly to your publish queue</li>
+              <li>Clean separation between master artwork and staged release files</li>
+              <li>Central Google Sheet approval tracker for team sign-off</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-number">02 // GUARDRAIL GATE</span>
+            <h3 class="card-title">Fail-Closed Brand Validation</h3>
+            <p>Unapproved copy stops at the gate before any network call reaches Meta or LinkedIn. Brand constraints execute as deterministic code—not crossed fingers and not loose AI prompts.</p>
+            <ul class="card-list">
+              <li>Blocks banned claims, off-brand phrasing, and cross-brand tag bleed</li>
+              <li>Enforces platform aspect ratios, caption limits, and media checks</li>
+              <li>Idempotency locks prevent accidental duplicate posts</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-number">03 // AUTONOMOUS ENGINE</span>
+            <h3 class="card-title">Serverless AWS Execution</h3>
+            <p>Event-driven AWS scheduling publishes Feed posts, Carousels, Reels, Auto-Story Boosters, and a rotating Daily Evergreen Story Engine with zero manual babysitting.</p>
+            <ul class="card-list">
+              <li>Direct native API publishing (no screen-scraping or brittle plugins)</li>
+              <li>Automated Story Boosters keep daily reach active between launches</li>
+              <li>28-card Evergreen Story rotation banks tailored to your brand</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-number">04 // EXECUTIVE VISIBILITY</span>
+            <h3 class="card-title">Google Calendar Audit Trail</h3>
+            <p>Every scheduled and completed post lands in a dedicated read-only Google Calendar. Leadership can verify what shipped, where, and at what exact timestamp in a single glance.</p>
+            <ul class="card-list">
+              <li>Plain-English schedule entries with asset links and post payloads</li>
+              <li>Instant visibility across weeks of queued campaigns</li>
+              <li>Zero training required for owners or compliance reviewers</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="eyebrow">Unit Economics</span>
+          <h2 class="section-title">Serverless Cloud vs. Legacy Marketing SaaS</h2>
+          <p class="section-subtitle">
+            Standard scheduling tools bill per seat while keeping your team on the hook for manual uploads. Harrison Relay replaces seat-tax software with lean serverless infrastructure.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="tier-badge-crimson">Legacy Stack</span>
+            <h3 class="card-title">DIY SaaS Schedulers &amp; Retainer Agencies</h3>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Sprout Social (2 seats w/ approvals)</span>
+              <span class="relay-metric-val crimson">$598/mo</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Hootsuite Team / Business Plans</span>
+              <span class="relay-metric-val crimson">$199–$399/user/mo</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Boutique Social Agency Retainers</span>
+              <span class="relay-metric-val crimson">$1,000–$3,000/mo</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Workflow Ownership</span>
+              <span class="relay-metric-val">Vendor Lock-In</span>
+            </div>
+          </article>
+
+          <article class="card relay-card-featured">
+            <span class="tier-badge-gold">Harrison Relay</span>
+            <h3 class="card-title">Guardrailed Serverless Architecture</h3>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Underlying AWS Compute Overhead</span>
+              <span class="relay-metric-val gold">~$0.50/mo</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Per-Seat Licensing Fees</span>
+              <span class="relay-metric-val gold">$0</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Per-Token LLM Runtime Tax</span>
+              <span class="relay-metric-val gold">$0</span>
+            </div>
+            <div class="relay-metric-row">
+              <span class="relay-metric-label">Assets, Queue &amp; Audit Log</span>
+              <span class="relay-metric-val gold">100% Client-Owned</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section-header">
+          <span class="eyebrow">Transparent Pricing</span>
+          <h2 class="section-title">Three Deployment Tiers</h2>
+          <p class="section-subtitle">
+            One-time architecture setup paired with a predictable monthly subscription—undercutting legacy DIY SaaS while delivering hands-off automation.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tier-badge-crimson">Founding Pilot / Local</span>
+            <h3 class="card-title">Local Brand Relay</h3>
+            <div class="relay-price-stack">
+              <div class="relay-price-monthly">$99 <span>/ month</span></div>
+              <div class="relay-price-setup">+ $250 one-time setup</div>
+            </div>
+            <p>Built for local businesses and lean teams ready to automate Meta publishing without agency retainers.</p>
+            <ul class="card-list">
+              <li>1 brand on Meta (Instagram + Facebook)</li>
+              <li>Automated Feed, Carousel, Reel &amp; Story publishing</li>
+              <li>Daily Evergreen Story Engine rotation</li>
+              <li>Shared Google Drive queue &amp; Sheet approval tracker</li>
+              <li>Read-only Google Calendar audit log</li>
+            </ul>
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn-secondary">Start Founding Pilot &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card relay-card-featured">
+            <span class="tier-badge-gold">Recommended Sweet Spot</span>
+            <h3 class="card-title">Standard Business</h3>
+            <div class="relay-price-stack">
+              <div class="relay-price-monthly">$199 <span>/ month</span></div>
+              <div class="relay-price-setup">+ $495 one-time setup</div>
+            </div>
+            <p>Matches a single-seat DIY tool price while undercutting $1,000–$1,500/month agencies by more than 80%.</p>
+            <ul class="card-list">
+              <li>Everything in Founding Pilot, plus isolated AWS stack</li>
+              <li>Meta (IG + FB) live Day 1 + LinkedIn Phase-2 add-on</li>
+              <li>Custom branded Story Booster visual templates</li>
+              <li>Compiled deterministic brand-voice guardrail config</li>
+              <li>Dedicated operational monitoring &amp; token health alerts</li>
+            </ul>
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn-primary">Deploy Standard Business &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tier-badge-crimson">Enterprise / BYOC</span>
+            <h3 class="card-title">Multi-Brand &amp; Dedicated Cloud</h3>
+            <div class="relay-price-stack">
+              <div class="relay-price-monthly">$349 <span>/ month</span></div>
+              <div class="relay-price-setup">+ $995 one-time setup</div>
+            </div>
+            <p>Full multi-brand isolation or Bring-Your-Own-Cloud (BYOC) deployment inside your organization's own AWS account.</p>
+            <ul class="card-list">
+              <li>Up to 3 firewalled brands or client-owned AWS BYOC</li>
+              <li>Custom subdomain &amp; dedicated private deployment repo</li>
+              <li>Custom 28-card Evergreen Story banks per brand</li>
+              <li>Google Workspace Shared Drive integration</li>
+              <li>Priority architecture &amp; onboarding support</li>
+            </ul>
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a href="contact.html" class="btn btn-secondary">Scope Dedicated Cloud &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="relay-scope-note">
+          <strong>Delivery Scope Note:</strong> Founding Pilot and Day-1 deployments launch Meta-first (Instagram + Facebook) for immediate production ROI. LinkedIn automated publishing is enabled as a Phase-2 add-on once LinkedIn API tier review clears for the tenant.
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="eyebrow">Rollout Path</span>
+          <h2 class="section-title">Pilot in Days, Scale to Enterprise</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-number">PHASE 1 // RAPID PILOT</span>
+            <h3 class="card-title">Immediate Single-Brand Launch</h3>
+            <p>Connect your Google Drive publish queue, provision your read-only Google Calendar audit trail, stand up your Sheet approval ledger, compile your brand rule config, and activate your live Meta schedule in AWS.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-number">PHASE 2 // DEDICATED SCALE</span>
+            <h3 class="card-title">Workspace &amp; BYOC Expansion</h3>
+            <p>Graduate seamlessly into Google Workspace Shared Drives, a client-dedicated private GitHub deployment repository, isolated CloudFormation/SAM infrastructure inside your own cloud, and custom multi-brand Evergreen Story banks.</p>
+          </article>
+        </div>
+      </section>
+
+      <harrison-footer-cta
+        heading="See Harrison Relay Live in Five Minutes"
+        subtext="Walk through a live Google Drive publish queue, a fail-closed brand guardrail block, active AWS schedules, and the Google Calendar audit trail before committing.">
+      </harrison-footer-cta>
+    </main>
+  </div>
+</body>
+</html>

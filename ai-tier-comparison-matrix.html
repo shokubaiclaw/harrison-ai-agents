@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tier Comparison Matrix | Harrison AI Agents</title>
-  <meta name="description" content="Enterprise comparison of Tier 1 Consumer AI Apps, Tier 2 Frontier APIs (GPT-5.4, Gemini 3.1 Pro, Claude 4.6), and Tier 3 Sovereign Self-Hosted AI (Llama 4, DeepSeek V4, Qwen 3.5)." />
+  <title>AI Tier Comparison Matrix &amp; MCP Architecture | Harrison AI Agents</title>
+  <meta name="description" content="Enterprise comparison of Tier 1 Consumer AI Apps, Tier 2 Frontier APIs, and Tier 3 Sovereign BYOC Cloud—connected by production Model Context Protocol (MCP) infrastructure like Harrison Relay." />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <script>
     (function() {
       const savedTheme = localStorage.getItem('harrison-theme');
@@ -16,6 +17,62 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
   <script src="main.js" defer></script>
+  <style>
+    .mcp-callout {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.35rem;
+      border-left: 3px solid var(--accent-gold);
+      background: var(--bg-surface);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .mcp-callout strong {
+      color: var(--text-primary);
+    }
+    .tier-card-featured {
+      border-color: var(--accent-gold);
+      border-top-color: var(--accent-primary);
+    }
+    .tier-pill {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-gold);
+    }
+    .tier-pill.crimson {
+      background: rgba(122, 14, 27, 0.22);
+      border-color: rgba(184, 35, 44, 0.55);
+      color: var(--text-primary);
+    }
+    [data-theme="light"] .tier-pill.crimson {
+      background: rgba(158, 27, 34, 0.1);
+      color: #7a0e1b;
+    }
+    .tier-label-note {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .tier-label-note.crimson {
+      color: var(--accent-primary);
+    }
+    .tier-label-note.gold {
+      color: var(--accent-gold);
+    }
+    .tier-label-note.muted {
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -24,70 +81,138 @@
     <main class="main-content">
       <!-- HERO SECTION -->
       <section class="hero-section">
-        <span class="eyebrow">Pillar 05 • Enterprise AI Architecture Guide</span>
+        <span class="eyebrow">Pillar 05 &bull; Enterprise AI &amp; MCP Architecture Guide</span>
         <h1 class="hero-title">AI TIER COMPARISON MATRIX</h1>
         <p class="hero-tagline">
-          Navigating the 2026 AI landscape requires separating consumer chat interfaces from production API engines and air-gapped sovereign infrastructure. Use our interactive trade-off matrix below to evaluate the right tier for your security, scale, and compliance requirements.
+          Separating consumer chat apps from production API engines and isolated Bring-Your-Own-Cloud (BYOC) infrastructure is only half the picture. Modern systems connect all three tiers through the open <strong>Model Context Protocol (MCP)</strong>—turning governed cloud tools into deterministic, OAuth-protected workflows with zero manual copy-paste.
         </p>
+        <div class="btn-group">
+          <a href="#mcp-architecture" class="btn btn-obsidian-gold">How MCP Connects All Tiers &darr;</a>
+          <a href="harrison-relay.html" class="btn btn-primary">Explore Harrison Relay &rarr;</a>
+        </div>
       </section>
 
       <!-- INTERACTIVE PRIORITY FILTER BAR & DYNAMIC TIER CARDS -->
-      <section>
+      <section class="section">
         <div class="section-header">
           <span class="eyebrow">Interactive Trade-Off Analyzer</span>
           <h2 class="section-title">Select a Technical Priority to Compare Trade-Offs</h2>
           <p class="section-subtitle">
-            Click any operational priority below to dynamically inspect how Tier 1, Tier 2, and Tier 3 architectures compare.
+            Click any operational priority below to inspect how Tier 1, Tier 2, and Tier 3 architectures—and MCP tool bridges—compare in live production.
           </p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Technical Priority Filter">
-          <button class="filter-btn active" data-priority="cost" type="button">💰 Cost Structure</button>
-          <button class="filter-btn" data-priority="privacy" type="button">🔒 Data Privacy</button>
-          <button class="filter-btn" data-priority="overhead" type="button">⚙️ Technical Overhead</button>
-          <button class="filter-btn" data-priority="customization" type="button">🛠️ Customization</button>
+          <button class="filter-btn active" data-priority="cost" type="button" role="tab" aria-selected="true">&#x1F4B0; Cost Structure</button>
+          <button class="filter-btn" data-priority="privacy" type="button" role="tab" aria-selected="false">&#x1F512; Data Privacy</button>
+          <button class="filter-btn" data-priority="overhead" type="button" role="tab" aria-selected="false">&#x2699;&#xFE0F; Technical Overhead</button>
+          <button class="filter-btn" data-priority="customization" type="button" role="tab" aria-selected="false">&#x1F6E0;&#xFE0F; Customization</button>
         </div>
 
         <div class="grid-3" id="tier-dynamic-cards">
           <!-- Tier 1 Card -->
           <div class="card">
-            <span class="card-number">TIER 1 • THE APPS</span>
-            <h3 class="card-title">Consumer-Grade AI</h3>
-            <p class="card-meta" id="t1-subtitle">Cost Structure Analysis</p>
-            <p id="t1-body">
-              Fixed monthly per-seat subscriptions ($20–$30/user/mo). Low barrier to entry for individuals, but costs scale poorly across large teams and offer zero programmatic ROI.
-            </p>
+            <div>
+              <span class="card-number tier-badge-gold">TIER 1 &bull; THE APPS</span>
+              <h3 class="card-title">Consumer-Grade AI</h3>
+              <p class="card-meta" id="t1-subtitle">Cost Structure Analysis</p>
+              <p id="t1-body">
+                Fixed monthly per-seat subscriptions ($20–$30/user/mo). On its own, it offers zero background automation—but paired with a governed MCP connector, teams can trigger real serverless tools directly from apps they already pay for.
+              </p>
+            </div>
           </div>
 
           <!-- Tier 2 Card -->
-          <div class="card" style="border-color: var(--border-highlight);">
-            <span class="card-number">TIER 2 • THE ENGINE ROOM</span>
-            <h3 class="card-title">The API Layer</h3>
-            <p class="card-meta" id="t2-subtitle">Cost Structure Analysis</p>
-            <p id="t2-body">
-              Pay-as-you-go token and audio-minute consumption + initial systems engineering. Highly capital-efficient—you pay strictly for actual automated work executed.
-            </p>
+          <div class="card tier-card-featured">
+            <div>
+              <span class="card-number tier-badge-crimson">TIER 2 &bull; THE ENGINE ROOM</span>
+              <h3 class="card-title">The API &amp; MCP Layer</h3>
+              <p class="card-meta" id="t2-subtitle">Cost Structure Analysis</p>
+              <p id="t2-body">
+                Lean serverless AWS execution with pay-as-you-go API usage and $0 per-token LLM runtime tax on deterministic MCP tools. Replaces bloated legacy SaaS seat fees with predictable infrastructure that runs inside the Free Tier at typical SMB volume.
+              </p>
+            </div>
           </div>
 
           <!-- Tier 3 Card -->
           <div class="card">
-            <span class="card-number">TIER 3 • THE VAULT</span>
-            <h3 class="card-title">Sovereign &amp; Self-Contained AI</h3>
-            <p class="card-meta" id="t3-subtitle">Cost Structure Analysis</p>
-            <p id="t3-body">
-              Significant upfront CapEx (dedicated enterprise GPUs or reserved cloud clusters) paired with predictable long-term OpEx and zero per-token vendor fees at massive volume.
-            </p>
+            <div>
+              <span class="card-number tier-badge-gold">TIER 3 &bull; THE VAULT</span>
+              <h3 class="card-title">Sovereign &amp; BYOC Cloud</h3>
+              <p class="card-meta" id="t3-subtitle">Cost Structure Analysis</p>
+              <p id="t3-body">
+                Full account isolation—either a dedicated Bring-Your-Own-Cloud (BYOC) AWS account running serverless MCP stacks with near-zero idle spend, or reserved GPU clusters for regulated, air-gapped model inference with zero per-token vendor fees.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- DEEP-DIVE TIER BREAKDOWN & 2026 MODEL LANDSCAPE -->
-      <section>
+      <!-- MODEL CONTEXT PROTOCOL (MCP) CROSS-TIER BRIDGE -->
+      <section class="section" id="mcp-architecture">
+        <div class="section-header">
+          <span class="eyebrow">Model Context Protocol (MCP)</span>
+          <h2 class="section-title">How MCP Bridges All Three Operational Tiers</h2>
+          <p class="section-subtitle">
+            Model Context Protocol (MCP) is an open standard that gives AI apps a secure, structured way to invoke real backend tools—separating probabilistic reasoning from deterministic cloud execution. Our production AWS architecture proves MCP works seamlessly across every tier.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="tier-pill">Tier 1 Bridge</span>
+              <h3 class="card-title">Governed OAuth Access from AI Apps</h3>
+              <p>Instead of pasting credentials or paying for enterprise seat upgrades, consumer and business AI apps—such as Gemini Custom Connected Apps—connect to a live MCP endpoint over OAuth 2.0 with PKCE (Authorization Code + S256).</p>
+              <ul class="card-list">
+                <li>No raw API keys or secrets exposed inside chat prompts</li>
+                <li>Human-in-the-loop confirmation gates before live publishing</li>
+                <li>Zero copy-paste friction between chat apps and cloud queues</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card tier-card-featured">
+            <div>
+              <span class="tier-pill crimson">Tier 2 Production Core</span>
+              <h3 class="card-title">Deterministic Serverless MCP Execution</h3>
+              <p>Live in production on AWS (<code>us-east-2</code>), our MCP server exposes structured tools backed by fail-closed code guardrails, eliminating per-token runtime taxes on routine publishing and scheduling operations.</p>
+              <ul class="card-list">
+                <li>Amazon Cognito OAuth + API Gateway JWT validation</li>
+                <li>DynamoDB idempotency locks &amp; S3 24-hour media staging (auto PNG-to-JPEG)</li>
+                <li>EventBridge Scheduler, Auto-Story Booster &amp; 28-card Evergreen Story Engine</li>
+                <li>Read-only Google Drive <code>00_Publish_Queue</code> + SES token-health alerts</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tier-pill">Tier 3 Sovereign / BYOC</span>
+              <h3 class="card-title">Isolated Bring-Your-Own-Cloud Stacks</h3>
+              <p>Every resource—IAM roles, SSM secrets, S3 staging buckets, DynamoDB tables, and private deployment repositories—is parameterized from day one to clone cleanly into a client-owned AWS account.</p>
+              <ul class="card-list">
+                <li>Zero cross-tenant contamination or shared platform rate limits</li>
+                <li>Compiled deterministic brand-voice guardrails enforced in code</li>
+                <li>Single-command stack teardown for clean, auditable offboarding</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="mcp-callout">
+          <strong>Live Proof in Production — Harrison Relay:</strong> Our flagship publishing service runs this exact MCP architecture in AWS (<code>us-east-2</code>) with Meta Graph API v27.0 (Feed, Carousel, Reel, and native 9:16 Stories) live on Day 1, Google Calendar audit logging, and LinkedIn API (<code>202611</code>) ready as a Phase-2 add-on once tenant API review clears.
+          <a href="harrison-relay.html" style="font-weight: 700; margin-left: 0.35rem;">View Harrison Relay &rarr;</a>
+        </div>
+      </section>
+
+      <!-- DEEP-DIVE TIER BREAKDOWN & MODERNIZED 2026 LANDSCAPE -->
+      <section class="section">
         <div class="section-header">
           <span class="eyebrow">Architectural Deep-Dive</span>
-          <h2 class="section-title">The 2026 Enterprise AI Landscape by Tier</h2>
+          <h2 class="section-title">The 2026 Enterprise AI &amp; MCP Landscape by Tier</h2>
           <p class="section-subtitle">
-            How leading frontier models and open-weight vaults map across the three operational tiers.
+            Updated to reflect verified serverless AWS BYOC and Model Context Protocol (MCP) production deployments alongside frontier and open-weight models.
           </p>
         </div>
 
@@ -96,47 +221,59 @@
             <thead>
               <tr>
                 <th>Tier &amp; Designation</th>
-                <th>Representative 2026 Models &amp; Platforms</th>
+                <th>Models, Protocols &amp; Production Stack</th>
                 <th>Data Governance &amp; Security</th>
-                <th>Ideal Enterprise Use Case</th>
+                <th>Proven Operational Use Case</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <strong>Tier 1: Consumer-Grade AI</strong><br />
-                  <span style="color: var(--text-muted); font-size: 0.8rem;">"The Apps"</span>
+                  <strong>Tier 1: Consumer &amp; Seat-Based AI</strong><br />
+                  <span class="tier-label-note muted">&ldquo;The Apps&rdquo;</span>
                 </td>
-                <td>ChatGPT Web, Claude.ai Web, Gemini Consumer App, Microsoft Copilot Web</td>
-                <td>Hosted on multi-tenant vendor cloud; manual copy-paste risks shadow-IT data leakage unless enterprise seat controls are enforced.</td>
-                <td>Individual employee drafting, ad-hoc brainstorming, and manual research. Cannot run autonomous background workflows.</td>
+                <td>
+                  Gemini Custom Connected Apps, ChatGPT Web, Claude.ai Web, Microsoft Copilot<br />
+                  <em>MCP Bridge:</em> OAuth 2.0 / PKCE (S256) connector to remote HTTPS MCP endpoints
+                </td>
+                <td>
+                  Multi-tenant vendor interface; when paired with a governed MCP server, credentials remain isolated in cloud secret vaults (SSM) and every state-changing tool enforces explicit confirmation.
+                </td>
+                <td>
+                  Executive drafting, ad-hoc research, and operator-approved triggers for scheduled backend workflows without manual copy-paste into legacy SaaS schedulers.
+                </td>
               </tr>
               <tr>
                 <td>
-                  <strong>Tier 2: The API Layer</strong><br />
-                  <span style="color: var(--accent-primary); font-size: 0.8rem;">"The Engine Room"</span>
+                  <strong>Tier 2: The API &amp; MCP Layer</strong><br />
+                  <span class="tier-label-note crimson">&ldquo;The Engine Room&rdquo;</span>
                 </td>
                 <td>
-                  <strong>OpenAI:</strong> GPT-5.4<br />
-                  <strong>Google:</strong> Gemini 3.1 Pro &amp; Multimodal Live<br />
-                  <strong>Anthropic:</strong> Claude 4.6 Opus / Sonnet / Haiku
+                  <strong>Frontier APIs:</strong> GPT-5.4, Gemini 3.1 Pro &amp; Live, Claude 4.6 (Opus / Sonnet / Haiku)<br />
+                  <strong>Production MCP Stack (AWS <code>us-east-2</code>):</strong> Lambda + HTTP API v2, Cognito OAuth, DynamoDB idempotency, S3 24-hour media staging (PNG-to-JPEG), EventBridge Scheduler, Meta Graph API v27.0, LinkedIn API <code>202611</code> (Phase-2 add-on)
                 </td>
-                <td>Zero-data-retention (ZDR) API agreements available; data is never used to train foundation models; encrypted in transit via TLS 1.3.</td>
-                <td>24/7 autonomous voice receptionists, smart CRM booking assistants, multi-agent orchestration, and closed-loop ad conversion pipelines.</td>
+                <td>
+                  Zero-data-retention (ZDR) API options; TLS 1.2+ transport; JWT-verified OAuth ingress; DynamoDB duplicate-post locks; compiled deterministic brand-voice guardrails that fail closed before any outbound API call; SES email alerts on expiring tokens.
+                </td>
+                <td>
+                  Autonomous Drive-to-Social publishing (<strong>Harrison Relay</strong>): read-only Google Drive <code>00_Publish_Queue</code>, Feed/Carousel/Reel/native 9:16 Stories, Auto-Story Booster, 28-card Daily Evergreen Story Engine, Google Calendar audit trails, and 24/7 voice reception.
+                </td>
               </tr>
               <tr>
                 <td>
-                  <strong>Tier 3: Sovereign AI</strong><br />
-                  <span style="color: var(--success); font-size: 0.8rem;">"The Vault"</span>
+                  <strong>Tier 3: Sovereign &amp; BYOC Cloud</strong><br />
+                  <span class="tier-label-note gold">&ldquo;The Vault&rdquo;</span>
                 </td>
                 <td>
-                  <strong>Meta:</strong> Llama 4 (Scout / Maverick)<br />
-                  <strong>DeepSeek:</strong> DeepSeek V4<br />
-                  <strong>Alibaba:</strong> Qwen 3.5<br />
-                  <em>Served via vLLM / Ollama / TensorRT-LLM</em>
+                  <strong>Serverless BYOC:</strong> Isolated per-client AWS accounts via parameterized SAM templates &amp; private GitHub repos<br />
+                  <strong>Open-Weight Models:</strong> Llama 4 (Scout / Maverick), DeepSeek V4, Qwen 3.5 (<em>vLLM / Ollama / TensorRT-LLM</em>)
                 </td>
-                <td>100% air-gapped or VPC-isolated infrastructure. Zero external API calls; complete physical and cryptographic custody of weights and logs.</td>
-                <td>Regulated healthcare (HIPAA), defense/government compliance, proprietary financial arbitrage, and high-volume internal document intelligence.</td>
+                <td>
+                  Full tenant and cryptographic isolation. Dedicated SSM namespaces, isolated S3 buckets, dedicated DynamoDB tables, own Meta/LinkedIn app credentials, and optional 100% air-gapped VPC inference for regulated workloads.
+                </td>
+                <td>
+                  Multi-brand enterprise publishing inside client-owned AWS accounts, HIPAA/defense/financial compliance boundaries, custom 28-card Evergreen Story banks, and high-volume internal document intelligence.
+                </td>
               </tr>
             </tbody>
           </table>
@@ -144,38 +281,42 @@
       </section>
 
       <!-- MODEL-BY-MODEL CAPABILITY MATRIX -->
-      <section>
+      <section class="section">
         <div class="section-header">
-          <span class="eyebrow">2026 Model Benchmarks</span>
-          <h2 class="section-title">How We Select Models Inside Your Architecture</h2>
+          <span class="eyebrow">2026 Selection Criteria</span>
+          <h2 class="section-title">How We Select Models &amp; Protocols Inside Your Stack</h2>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <span class="card-number">TIER 2 • FRONTIER PROPRIETARY APIS</span>
-            <h3 class="card-title">When Maximum Reasoning & Multimodal Speed Matter</h3>
-            <ul class="card-list">
-              <li><strong>GPT-5.4:</strong> Industry benchmark for complex structured output, deep multi-step planning, and broad tool-use reliability.</li>
-              <li><strong>Gemini 3.1 Pro &amp; Live:</strong> Unmatched 2M+ token context window and sub-400ms native audio/video streaming for real-time telephony and media pipelines.</li>
-              <li><strong>Claude 4.6 (Sonnet / Opus):</strong> Superior agentic coding, nuanced customer communication, and deterministic adherence to complex system guardrails inside OpenClaw.</li>
-            </ul>
+            <div>
+              <span class="card-number tier-badge-crimson">TIER 2 &bull; FRONTIER APIS &amp; MCP TOOLS</span>
+              <h3 class="card-title">When Reasoning Speed &amp; Reliable Tool Execution Matter</h3>
+              <ul class="card-list">
+                <li><strong>Deterministic MCP Tools:</strong> Offload validation, media staging, idempotency, and scheduling to serverless code so routine actions execute with zero LLM drift and $0 per-token tax.</li>
+                <li><strong>Gemini 3.1 Pro &amp; Live:</strong> Broad context window and low-latency multimodal streaming for real-time voice reception and media pipelines.</li>
+                <li><strong>GPT-5.4 &amp; Claude 4.6 (Sonnet / Opus):</strong> High-reliability structured output, multi-step planning, and strict adherence to operational system guardrails.</li>
+              </ul>
+            </div>
           </div>
 
           <div class="card">
-            <span class="card-number">TIER 3 • SOVEREIGN OPEN-WEIGHT MODELS</span>
-            <h3 class="card-title">When Data Custody & Zero Token Fees Matter</h3>
-            <ul class="card-list">
-              <li><strong>Llama 4:</strong> Versatile multimodal open-weight backbone ideal for private RAG knowledge bases and fine-tuned enterprise adapters (LoRA).</li>
-              <li><strong>DeepSeek V4:</strong> Exceptional mathematical, analytical, and reasoning density at a fraction of traditional compute overhead.</li>
-              <li><strong>Qwen 3.5:</strong> Top-tier multilingual, coding, and structured tool-calling performance for self-hosted agentic clusters.</li>
-            </ul>
+            <div>
+              <span class="card-number tier-badge-gold">TIER 3 &bull; SOVEREIGN BYOC &amp; OPEN-WEIGHTS</span>
+              <h3 class="card-title">When Account Isolation &amp; Data Custody Matter</h3>
+              <ul class="card-list">
+                <li><strong>Isolated AWS BYOC:</strong> Run serverless MCP stacks directly inside your organization&rsquo;s own cloud account with private repo ownership and single-command offboarding.</li>
+                <li><strong>Llama 4 &amp; Qwen 3.5:</strong> Versatile open-weight backbones for private RAG knowledge bases, coding workflows, and structured tool calling inside locked VPCs.</li>
+                <li><strong>DeepSeek V4:</strong> High analytical and mathematical reasoning density when self-hosted inference economics outperform metered API calls.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <harrison-footer-cta
-        heading="Not Sure Whether Tier 2 APIs or Tier 3 Sovereign AI Fits Your Stack?"
-        subtext="Our architects frequently build hybrid systems—keeping sensitive PII inside a local Tier 3 vault while routing public customer voice and ad interactions through fast Tier 2 APIs.">
+        heading="Want to See Live MCP Infrastructure Running in AWS?"
+        subtext="Compare a governed Harrison Relay MCP deployment against legacy SaaS schedulers—or scope a dedicated Tier 3 BYOC stack inside your own AWS account.">
       </harrison-footer-cta>
     </main>
   </div>
@@ -186,27 +327,27 @@
       const priorityData = {
         cost: {
           label: 'Cost Structure Analysis',
-          t1: 'Fixed monthly per-seat subscriptions ($20–$30/user/mo). Low barrier to entry for individuals, but costs scale poorly across large teams and offer zero programmatic ROI.',
-          t2: 'Pay-as-you-go token and audio-minute consumption + initial systems engineering. Highly capital-efficient—you pay strictly for actual automated work executed.',
-          t3: 'Significant upfront CapEx (dedicated enterprise GPUs or reserved VPC clusters) paired with predictable long-term OpEx and zero per-token vendor fees at massive volume.'
+          t1: 'Fixed monthly per-seat subscriptions ($20–$30/user/mo). On its own, it offers zero background automation—but paired with a governed MCP connector, teams can trigger real serverless tools directly from apps they already pay for.',
+          t2: 'Lean serverless AWS execution with pay-as-you-go API usage and $0 per-token LLM runtime tax on deterministic MCP tools. Replaces bloated legacy SaaS seat fees with predictable infrastructure that runs inside the Free Tier at typical SMB volume.',
+          t3: 'Full account isolation—either a dedicated Bring-Your-Own-Cloud (BYOC) AWS account running serverless MCP stacks with near-zero idle spend, or reserved GPU clusters for regulated, air-gapped model inference with zero per-token vendor fees.'
         },
         privacy: {
           label: 'Data Privacy & Governance',
-          t1: 'Lowest control. Standard consumer tiers may log prompts for model improvement; employees manually pasting sensitive client data create severe compliance exposure.',
-          t2: 'Enterprise-grade API privacy. Zero-Data-Retention (ZDR) endpoints ensure your prompts and customer calls are never used to train public models.',
-          t3: 'Absolute sovereignty. Models run on your own hardware or private cloud VPC. Sensitive data never leaves your firewall—ideal for HIPAA, legal, and financial mandates.'
+          t1: 'Lowest standalone control if employees paste sensitive records into web chats. When connected through an OAuth 2.0/PKCE MCP bridge, platform tokens stay inside cloud SSM vaults and every outbound action stops at a human confirmation gate.',
+          t2: 'Enterprise-grade API and MCP security. Amazon Cognito OAuth, JWT validation, TLS 1.2+, read-only Google Drive publish queues, S3 24-hour auto-expiring media staging, and compiled deterministic brand-voice guardrails block off-brand calls before dispatch.',
+          t3: 'Absolute sovereignty. Parameterized AWS BYOC stacks deploy isolated DynamoDB tables, S3 buckets, IAM roles, and dedicated Meta/LinkedIn apps inside your own account—with optional air-gapped VPC hosting for HIPAA, legal, or defense workloads.'
         },
         overhead: {
           label: 'Technical Overhead & Maintenance',
-          t1: 'Zero engineering overhead—users simply log into a browser tab. However, every task still requires 100% manual human prompting and copy-pasting.',
-          t2: 'Managed by Harrison AI Agents. We handle webhook bridges, REST API bindings, prompt guardrails, and failover routing while cloud providers manage GPU scaling.',
-          t3: 'Highest infrastructure complexity. Requires GPU orchestration, quantization management, vLLM/inference server tuning, and hardware monitoring—fully managed by our team.'
+          t1: 'Zero infrastructure setup for end users—just connect an approved MCP Server URL via OAuth inside the AI app. Day-to-day teams drop files into Google Drive instead of learning five separate scheduling dashboards.',
+          t2: 'Managed by Harrison AI Agents. AWS EventBridge Scheduler drives autonomous Feed, Carousel, Reel, Auto-Story Booster, and 28-card Evergreen Story runs, while daily synthetic health checks email SES alerts before any token expires.',
+          t3: 'Highest customization ceiling. Private GitHub deployment repos, isolated CloudFormation/SAM stacks, and optional GPU/vLLM tuning—fully engineered and handed off with clean single-command teardown and monitoring runbooks.'
         },
         customization: {
           label: 'Customization & System Integration',
-          t1: 'Minimal customization. Limited to basic system instructions and file uploads inside a walled garden; cannot autonomously trigger your internal business software.',
-          t2: 'Deep workflow integration. Full support for real-time REST tool calling, MCP servers, custom ElevenLabs voices, Twilio SIP trunks, and multi-agent state machines.',
-          t3: 'Total model control. Supports custom LoRA weight fine-tuning on proprietary datasets, custom tokenizers, and unrestricted system-level behavior modification.'
+          t1: 'Limited natively to prompts and uploads, but massively extended via Model Context Protocol (MCP) connectors—letting everyday AI apps invoke live publishing, scheduling, validation, and calendar audit tools directly.',
+          t2: 'Deep production integration. Supports Meta Graph API v27.0 (Feed, Carousel, Reel, native 9:16 Stories), read-only Drive queues, Google Calendar audit trails, DynamoDB idempotency, PNG-to-JPEG conversion, and LinkedIn API (202611) as a Phase-2 add-on.',
+          t3: 'Total stack ownership. Custom brand-voice guardrail configs, bespoke 28-card Evergreen Story banks per brand, Google Workspace Shared Drive integration, custom MCP subdomains, and optional fine-tuned open-weight models.'
         }
       };
 
@@ -220,8 +361,12 @@
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-          buttons.forEach(b => b.classList.remove('active'));
+          buttons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
 
           const key = btn.getAttribute('data-priority');
           const info = priorityData[key];

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harrison Relay | Autonomous Drive-to-Social Publishing | Harrison AI Agents</title>
-  <meta name="description" content="Harrison Relay is a deterministic Drive-to-Social publishing engine running in serverless AWS infrastructure with fail-closed brand guardrails and a live Google Calendar audit trail.">
+  <title>Harrison Relay | Autonomous MCP Drive-to-Social Publishing | Harrison AI Agents</title>
+  <meta name="description" content="Harrison Relay is a Model Context Protocol (MCP) publishing server running in serverless AWS infrastructure—connecting Google Drive queues to social publishing with fail-closed brand guardrails and a live Google Calendar audit trail.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -74,6 +74,88 @@
     .relay-metric-val.crimson {
       color: var(--accent-primary);
     }
+
+    /* 3rd Hero Button: Obsidian Black + Gold Border, matching non-hover tier cards
+       with the same hover highlight as .btn-gold */
+    .btn-obsidian-gold {
+      background: #0d0e12;
+      color: var(--text-primary, #f2f3f5);
+      border: 1px solid var(--accent-gold, #d4af37);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background var(--transition-fast, 0.2s ease),
+                  color var(--transition-fast, 0.2s ease),
+                  border-color var(--transition-fast, 0.2s ease),
+                  transform var(--transition-fast, 0.2s ease),
+                  box-shadow var(--transition-fast, 0.2s ease);
+    }
+    .btn-obsidian-gold:hover,
+    .btn-obsidian-gold:focus-visible {
+      background: var(--accent-gold-bright, #f5c518);
+      color: #101115;
+      border-color: var(--accent-gold-bright, #f5c518);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+    }
+    [data-theme="light"] .btn-obsidian-gold {
+      background: #14161b;
+      color: #f8f6f2;
+      border-color: var(--accent-gold, #9c7a23);
+    }
+    [data-theme="light"] .btn-obsidian-gold:hover,
+    [data-theme="light"] .btn-obsidian-gold:focus-visible {
+      background: var(--accent-gold-bright, #b8912a);
+      color: #101115;
+      border-color: var(--accent-gold-bright, #b8912a);
+    }
+
+    /* Fix Hero button group wrapping gracefully */
+    .hero-section .btn-group {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Fix Pricing Tier Card Button Clipping on Desktop & Mobile */
+    #pricing .grid-3 > .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+    #pricing .grid-3 > .card .btn-group {
+      margin-top: auto !important;
+      padding-top: 1.5rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    #pricing .grid-3 > .card .btn {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      white-space: normal;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    @media (max-width: 1200px) {
+      #pricing .grid-3 > .card .btn {
+        font-size: 0.8rem;
+        padding: 0.8rem 0.75rem;
+      }
+    }
+    @media (max-width: 960px) {
+      #pricing .grid-3 > .card .btn {
+        font-size: 0.88rem;
+        padding: 0.9rem 1rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -84,23 +166,24 @@
       <section class="hero-section">
         <div class="hero-split">
           <div>
-            <span class="eyebrow">Autonomous Publishing Infrastructure</span>
+            <span class="eyebrow">Autonomous MCP Publishing Infrastructure</span>
             <h1 class="hero-title">Harrison Relay</h1>
             <p class="hero-tagline">
-              Deterministic Drive-to-Social publishing built for teams that want consistent Feed, Carousel, Reel, and daily Story output—without manual schedulers, off-brand slips, or bloated SaaS seat fees.
+              A production Model Context Protocol (MCP) publishing server built for teams that want consistent Feed, Carousel, Reel, and daily Story output—without manual schedulers, off-brand slips, or bloated legacy SaaS seat fees.
             </p>
             <p class="hero-quote">
-              Drop approved assets into Google Drive. Fail-closed code enforces your brand rules, publishes on schedule inside AWS, and logs every shipped post to Google Calendar.
+              Drop approved assets into Google Drive. A governed MCP server enforces your brand rules as deterministic code, publishes on schedule inside AWS, and logs every shipped post to Google Calendar.
             </p>
             <div class="btn-group">
               <a href="contact.html" class="btn btn-primary">Book a 5-Minute Live Demo &rarr;</a>
               <a href="#pricing" class="btn btn-gold">View Pricing Tiers &darr;</a>
+              <a href="ai-tier-comparison-matrix.html#mcp-architecture" class="btn btn-obsidian-gold">Learn About MCP &amp; AI Tiers &rarr;</a>
             </div>
           </div>
 
           <div class="media-9x16-frame">
             <img src="Harrison_Relay_Control_Plane_9x16.jpg" alt="Harrison Relay Sovereign Control Plane with gold guardrail gate and crimson data conduits" loading="eager">
-            <p class="media-9x16-caption">Deterministic Guardrail Gate &bull; Serverless AWS Execution</p>
+            <p class="media-9x16-caption">Governed MCP Server &bull; Deterministic AWS Execution</p>
           </div>
         </div>
       </section>
@@ -110,7 +193,7 @@
           <span class="eyebrow">Operational Architecture</span>
           <h2 class="section-title">Four-Stage Drive-to-Social Pipeline</h2>
           <p class="section-subtitle">
-            Every step runs on tools your team already owns, backed by deterministic cloud automation instead of fragile browser extensions or manual uploads.
+            Powered by the open Model Context Protocol (MCP) standard so your team's existing AI assistants and Google Drive folders connect directly to deterministic cloud execution—instead of fragile browser extensions or manual uploads.
           </p>
         </div>
 
@@ -138,11 +221,11 @@
           </article>
 
           <article class="card">
-            <span class="card-number">03 // AUTONOMOUS ENGINE</span>
-            <h3 class="card-title">Serverless AWS Execution</h3>
-            <p>Event-driven AWS scheduling publishes Feed posts, Carousels, Reels, Auto-Story Boosters, and a rotating Daily Evergreen Story Engine with zero manual babysitting.</p>
+            <span class="card-number">03 // AUTONOMOUS MCP ENGINE</span>
+            <h3 class="card-title">Serverless AWS &amp; MCP Execution</h3>
+            <p>An OAuth-protected Model Context Protocol (MCP) endpoint bridges your AI workspace to event-driven AWS scheduling—publishing Feed posts, Carousels, Reels, Auto-Story Boosters, and a rotating Daily Evergreen Story Engine with zero manual babysitting.</p>
             <ul class="card-list">
-              <li>Direct native API publishing (no screen-scraping or brittle plugins)</li>
+              <li>Direct native API publishing via OAuth 2.0/PKCE-secured MCP tools</li>
               <li>Automated Story Boosters keep daily reach active between launches</li>
               <li>28-card Evergreen Story rotation banks tailored to your brand</li>
             </ul>
@@ -164,9 +247,9 @@
       <section class="section">
         <div class="section-header">
           <span class="eyebrow">Unit Economics</span>
-          <h2 class="section-title">Serverless Cloud vs. Legacy Marketing SaaS</h2>
+          <h2 class="section-title">Serverless MCP Cloud vs. Legacy Marketing SaaS</h2>
           <p class="section-subtitle">
-            Standard scheduling tools bill per seat while keeping your team on the hook for manual uploads. Harrison Relay replaces seat-tax software with lean serverless infrastructure.
+            Standard scheduling tools bill per seat while keeping your team on the hook for manual uploads. Harrison Relay replaces seat-tax legacy SaaS with lean, MCP-native serverless infrastructure.
           </p>
         </div>
 
@@ -194,7 +277,7 @@
 
           <article class="card relay-card-featured">
             <span class="tier-badge-gold">Harrison Relay</span>
-            <h3 class="card-title">Guardrailed Serverless Architecture</h3>
+            <h3 class="card-title">Guardrailed Serverless MCP Architecture</h3>
             <div class="relay-metric-row">
               <span class="relay-metric-label">Underlying AWS Compute Overhead</span>
               <span class="relay-metric-val gold">~$0.50/mo</span>
@@ -220,7 +303,7 @@
           <span class="eyebrow">Transparent Pricing</span>
           <h2 class="section-title">Three Deployment Tiers</h2>
           <p class="section-subtitle">
-            One-time architecture setup paired with a predictable monthly subscription—undercutting legacy DIY SaaS while delivering hands-off automation.
+            One-time architecture setup paired with a predictable monthly subscription—undercutting legacy DIY SaaS while delivering hands-off MCP automation.
           </p>
         </div>
 
@@ -232,7 +315,7 @@
               <div class="relay-price-monthly">$99 <span>/ month</span></div>
               <div class="relay-price-setup">+ $250 one-time setup</div>
             </div>
-            <p>Built for local businesses and lean teams ready to automate Meta publishing without agency retainers.</p>
+            <p>Built for local businesses and lean teams ready to automate Meta publishing without legacy SaaS seat fees or agency retainers.</p>
             <ul class="card-list">
               <li>1 brand on Meta (Instagram + Facebook)</li>
               <li>Automated Feed, Carousel, Reel &amp; Story publishing</li>
@@ -240,7 +323,7 @@
               <li>Shared Google Drive queue &amp; Sheet approval tracker</li>
               <li>Read-only Google Calendar audit log</li>
             </ul>
-            <div class="btn-group" style="margin-top: 1.5rem;">
+            <div class="btn-group">
               <a href="contact.html" class="btn btn-secondary">Start Founding Pilot &rarr;</a>
             </div>
           </article>
@@ -252,7 +335,7 @@
               <div class="relay-price-monthly">$199 <span>/ month</span></div>
               <div class="relay-price-setup">+ $495 one-time setup</div>
             </div>
-            <p>Matches a single-seat DIY tool price while undercutting $1,000–$1,500/month agencies by more than 80%.</p>
+            <p>Matches a single-seat DIY legacy SaaS price while undercutting $1,000–$1,500/month agencies by more than 80%.</p>
             <ul class="card-list">
               <li>Everything in Founding Pilot, plus isolated AWS stack</li>
               <li>Meta (IG + FB) live Day 1 + LinkedIn Phase-2 add-on</li>
@@ -260,7 +343,7 @@
               <li>Compiled deterministic brand-voice guardrail config</li>
               <li>Dedicated operational monitoring &amp; token health alerts</li>
             </ul>
-            <div class="btn-group" style="margin-top: 1.5rem;">
+            <div class="btn-group">
               <a href="contact.html" class="btn btn-primary">Deploy Standard Business &rarr;</a>
             </div>
           </article>
@@ -272,7 +355,7 @@
               <div class="relay-price-monthly">$349 <span>/ month</span></div>
               <div class="relay-price-setup">+ $995 one-time setup</div>
             </div>
-            <p>Full multi-brand isolation or Bring-Your-Own-Cloud (BYOC) deployment inside your organization's own AWS account.</p>
+            <p>Full multi-brand isolation or Bring-Your-Own-Cloud (BYOC) MCP deployment inside your organization's own AWS account.</p>
             <ul class="card-list">
               <li>Up to 3 firewalled brands or client-owned AWS BYOC</li>
               <li>Custom subdomain &amp; dedicated private deployment repo</li>
@@ -280,7 +363,7 @@
               <li>Google Workspace Shared Drive integration</li>
               <li>Priority architecture &amp; onboarding support</li>
             </ul>
-            <div class="btn-group" style="margin-top: 1.5rem;">
+            <div class="btn-group">
               <a href="contact.html" class="btn btn-secondary">Scope Dedicated Cloud &rarr;</a>
             </div>
           </article>
@@ -301,7 +384,7 @@
           <article class="card">
             <span class="card-number">PHASE 1 // RAPID PILOT</span>
             <h3 class="card-title">Immediate Single-Brand Launch</h3>
-            <p>Connect your Google Drive publish queue, provision your read-only Google Calendar audit trail, stand up your Sheet approval ledger, compile your brand rule config, and activate your live Meta schedule in AWS.</p>
+            <p>Connect your Google Drive publish queue, provision your read-only Google Calendar audit trail, stand up your Sheet approval ledger, compile your brand rule config, and activate your live MCP Meta schedule in AWS.</p>
           </article>
 
           <article class="card">
@@ -314,7 +397,7 @@
 
       <harrison-footer-cta
         heading="See Harrison Relay Live in Five Minutes"
-        subtext="Walk through a live Google Drive publish queue, a fail-closed brand guardrail block, active AWS schedules, and the Google Calendar audit trail before committing.">
+        subtext="Walk through a live Google Drive publish queue, a fail-closed brand guardrail block, active AWS MCP schedules, and the Google Calendar audit trail before committing.">
       </harrison-footer-cta>
     </main>
   </div>

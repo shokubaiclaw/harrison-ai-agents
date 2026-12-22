@@ -426,7 +426,8 @@ class HarrisonSidebar extends HTMLElement {
     const archItems = [
       { href: `${prefix}digital-presence.html`, id: 'digital-presence.html', label: '01 // Digital Presence' },
       { href: `${prefix}ad-campaigns.html`, id: 'ad-campaigns.html', label: '02 // AI Ad Campaigns' },      
-      { href: `${prefix}autonomous-reception.html`, id: 'autonomous-reception.html', label: '03 // Voice Reception' },      
+      { href: `${prefix}autonomous-reception.html`, id: 'autonomous-reception.html', label: '03 // Voice Reception' },
+      { href: `${prefix}harrison-relay.html`, id: 'harrison-relay.html', label: '04 // Harrison Relay' },
       { href: `${prefix}services.html`, id: 'services.html', label: '05 // Agent Services' },      
       { href: `${prefix}media-processing.html`, id: 'media-processing.html', label: '06 // Media Pipelines' },      
       { href: `${prefix}ai-tier-comparison-matrix.html`, id: 'ai-tier-comparison-matrix.html', label: 'AI Tier Matrix' }

@@ -389,6 +389,14 @@ class HarrisonSidebar extends HTMLElement {
         badge: '3 Tiers',
         badgeClass: 'gold',
         active: inAcademy
+      },
+      {
+        href: `${prefix}apps.html`,
+        id: 'apps.html',
+        label: 'Mobile Apps',
+        badge: 'Live',
+        badgeClass: '',
+        active: !inSubdir && currentFile === 'apps.html'
       }
     ];
 

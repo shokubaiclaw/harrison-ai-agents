@@ -1,4 +1,33 @@
 /* ==========================================================================
+   GOOGLE ANALYTICS 4 (GA4) — GLOBAL TAG INJECTION (G-JVGKV1KH31)
+   ========================================================================== */
+const GA4_MEASUREMENT_ID = 'G-JVGKV1KH31';
+
+(function initHarrisonAnalytics() {
+  if (!GA4_MEASUREMENT_ID || window.__harrisonGa4Initialized) return;
+  window.__harrisonGa4Initialized = true;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', GA4_MEASUREMENT_ID);
+
+  const gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_MEASUREMENT_ID)}`;
+  document.head.appendChild(gaScript);
+
+  if (!document.querySelector('link[rel="canonical"]') && window.location.protocol.startsWith('http')) {
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = `${window.location.origin}${window.location.pathname}`;
+    document.head.appendChild(canonical);
+  }
+})();
+
+/* ==========================================================================
    HARRISON AI AGENTS — GLOBAL WEB COMPONENTS & THEME MEDIA ENGINE (/main.js)
    Supports: Root (/), Determinism (/determinism/), Unlearning (/unlearning/),
              and Academy (/academy/)

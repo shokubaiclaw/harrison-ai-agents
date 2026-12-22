@@ -439,7 +439,8 @@ class HarrisonSidebar extends HTMLElement {
     const govItems = [
       { href: `${prefix}about.html`, id: 'about.html', label: 'About Us' },
       { href: `${prefix}contact.html`, id: 'contact.html', label: 'Contact' },
-      { href: `${prefix}privacy.html`, id: 'privacy.html', label: 'Privacy' }
+      { href: `${prefix}privacy.html`, id: 'privacy.html', label: 'Privacy' },
+      { href: `${prefix}terms.html`, id: 'terms.html', label: 'Terms' }
     ];
 
     let primaryListHTML = `<div class="nav-section-label">Primary Platforms</div><ul class="nav-list">`;

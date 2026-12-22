@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service | Harrison AI Agents</title>
+  <meta name="description" content="Terms of Service for Harrison AI Agents, Harrison Arbitrage LLC, Harrison Relay Social Publishing & OAuth API Services, and Mobile Applications (ColdLedger, GradeYard, DwellSafe)." />
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('harrison-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <harrison-sidebar></harrison-sidebar>
+
+    <main class="main-content">
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <span class="eyebrow">Legal Terms &amp; Service Governance</span>
+        <h1 class="hero-title">TERMS OF SERVICE</h1>
+        <p class="hero-tagline">
+          Effective Date: December 22, 2026 &bull; These Terms of Service govern your use of websites, commercial B2B automation services (including <strong>Harrison Relay</strong>), and mobile applications (including <strong>ColdLedger</strong>, <strong>GradeYard</strong>, and <strong>DwellSafe</strong>) operated by <strong>Harrison AI Agents</strong>, a registered trade name (DBA) of <strong>Harrison Arbitrage LLC</strong> (D-U-N-S 14-199-8871). By accessing or using any of our websites, services, or applications, you agree to these Terms and our <a href="privacy.html" style="font-weight: 700;">Privacy Policy</a>.
+        </p>
+      </section>
+
+      <!-- TERMS CLAUSES -->
+      <section>
+        <div class="grid-2">
+          <!-- Clause 1 -->
+          <div class="card">
+            <span class="card-number">CLAUSE 01</span>
+            <h3 class="card-title">1. Scope, Eligibility &amp; Acceptance</h3>
+            <p>
+              These Terms form a binding agreement between you (or the business entity you represent) and <strong>Harrison Arbitrage LLC d/b/a Harrison AI Agents</strong>:
+            </p>
+            <ul class="card-list">
+              <li><strong>Authority:</strong> If you use our B2B services on behalf of an organization, you represent that you have authority to bind that organization and administer any social or workspace accounts you connect.</li>
+              <li><strong>Supplemental Agreements:</strong> Where a separate written Statement of Work (SOW), Master Services Agreement (MSA), or Data Processing Addendum (DPA) is executed, its specific commercial terms control in the event of a conflict.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 2 -->
+          <div class="card">
+            <span class="card-number">CLAUSE 02</span>
+            <h3 class="card-title">2. Website Use &amp; Intellectual Property</h3>
+            <p>
+              All site content, software architecture, documentation, visual assets, and trademarks on <code>harrisonaiagents.com</code> remain the exclusive property of Harrison Arbitrage LLC unless otherwise stated:
+            </p>
+            <ul class="card-list">
+              <li><strong>Acceptable Use:</strong> You may not attempt unauthorized access, probe infrastructure, scrape or harvest data, interfere with service availability, or use our services for unlawful, deceptive, or spam activity.</li>
+              <li><strong>Client Ownership:</strong> Clients retain 100% ownership of their own brand assets, copy, media files, and published posts processed through our tools.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 3: Harrison Relay (LinkedIn, Meta, Google OAuth) -->
+          <div class="card" id="harrison-relay" style="grid-column: 1 / -1;">
+            <span class="card-number">CLAUSE 03</span>
+            <h3 class="card-title">3. Harrison Relay &mdash; Social Publishing &amp; OAuth API Services (LinkedIn, Meta, Google)</h3>
+            <p>
+              <strong>Harrison Relay</strong> provides B2B clients with an authorized, human-in-the-loop publishing and scheduling workflow connecting client-owned workspaces to official social media APIs:
+            </p>
+            <ul class="card-list">
+              <li><strong>Authorized OAuth Connections:</strong> Clients connect only accounts and Pages they legally own or administer via official 3-legged OAuth 2.0 consent screens (LinkedIn, Meta/Facebook/Instagram, and Google Workspace). Clients must never connect unauthorized third-party accounts or attempt to share a single personal credential across unrelated client organizations.</li>
+              <li><strong>Human-in-the-Loop Review &amp; Content Responsibility:</strong> Every post staged for Harrison Relay requires explicit client review and approval prior to scheduling or publication. Clients are solely responsible for the accuracy, legality, copyright/trademark clearance, and regulatory compliance of all content published to their accounts.</li>
+              <li><strong>Third-Party Platform Compliance:</strong> Use of Harrison Relay is subject to the applicable terms of connected platforms, including the LinkedIn User Agreement, LinkedIn Marketing API Terms, Meta Platform Terms, and Google API Services User Data Policy. Clients may not use Harrison Relay for spam, automated unsolicited commenting, scraping, member-data export, or CRM enrichment.</li>
+              <li><strong>Fail-Closed Guardrails &amp; Platform Availability:</strong> Harrison Relay enforces deterministic pre-publish validation and idempotency locks and may halt a scheduled post if credentials expire, media fails validation, or a connected platform returns an error. Because publishing depends on third-party APIs (LinkedIn, Meta, Google), we do not guarantee uninterrupted third-party API uptime or approval decisions.</li>
+              <li><strong>Disconnection &amp; Data Deletion:</strong> Clients may disconnect their social or workspace accounts and revoke OAuth tokens at any time, or request full tenant data deletion as detailed in our <a href="privacy.html#data-deletion" style="font-weight: 700;">Privacy Policy &mdash; Data Deletion Instructions</a>.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 4: Mobile Apps (Google Play) -->
+          <div class="card" id="mobile-apps" style="grid-column: 1 / -1;">
+            <span class="card-number">CLAUSE 04</span>
+            <h3 class="card-title">4. Mobile &amp; Offline Web Applications (Google Play: ColdLedger, GradeYard, DwellSafe)</h3>
+            <p>
+              The following terms govern your download and use of our standalone mobile applications and Progressive Web Apps distributed via Google Play or web endpoints, including <strong>ColdLedger</strong> (Air-Gapped Expense Vault), <strong>GradeYard</strong>, and <strong>DwellSafe</strong>:
+            </p>
+            <ul class="card-list">
+              <li><strong>Limited License:</strong> We grant you a non-exclusive, non-transferable, revocable license to install and use the application on compatible devices you own or control for lawful personal or internal business purposes. You may not reverse engineer, decompile, resell, or redistribute the application except as permitted by law.</li>
+              <li><strong>Local-First Storage &amp; User Backup Responsibility:</strong> Because ColdLedger, GradeYard, and DwellSafe operate under a <strong>100% on-device, zero-cloud-storage</strong> architecture, Harrison Arbitrage LLC never holds a copy of your vault records, receipts, measurements, or device passphrases. <strong>You are solely responsible for remembering your encryption passphrase and exporting regular local backups</strong> before clearing app/browser storage, resetting your device, or uninstalling the app. Lost passphrases or wiped local storage cannot be recovered by us.</li>
+              <li><strong>Informational &amp; Estimation Disclaimer:</strong> ColdLedger is a personal expense-organization and record-keeping tool and does not constitute tax, legal, medical billing, or accounting advice. GradeYard and DwellSafe provide field calculation, layout, and home-safety reference tools and do not replace licensed surveyors, structural engineers, home inspectors, or qualified contractors. Always verify critical measurements, compliance requirements, and financial filings independently.</li>
+              <li><strong>App Store Terms &amp; Updates:</strong> Downloads via Google Play are also subject to Google Play&rsquo;s Terms of Service. We may release updates, bug fixes, or feature improvements without obligation to maintain compatibility with obsolete operating systems.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 5 -->
+          <div class="card">
+            <span class="card-number">CLAUSE 05</span>
+            <h3 class="card-title">5. Disclaimers, Liability &amp; Governing Law</h3>
+            <ul class="card-list">
+              <li><strong>As-Is Provision:</strong> Except as expressly stated in a signed written agreement, our websites, services, and mobile applications are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of merchantability, fitness for a particular purpose, or non-infringement.</li>
+              <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by law, Harrison Arbitrage LLC shall not be liable for indirect, incidental, consequential, or lost-profit damages, and total aggregate liability for any claim shall not exceed the fees actually paid by you to Harrison Arbitrage LLC for the applicable service during the twelve (12) months preceding the claim (or $50 USD for free applications).</li>
+              <li><strong>Governing Law:</strong> These Terms are governed by the laws of the <strong>State of Maryland</strong>, USA, without regard to conflict-of-law principles.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 6 -->
+          <div class="card">
+            <span class="card-number">CLAUSE 06</span>
+            <h3 class="card-title">6. Changes, Termination &amp; Contact</h3>
+            <p>
+              We may update these Terms periodically to reflect new services, legal requirements, or platform policy updates; the Effective Date at the top of this page indicates the latest revision. Continued use after an update constitutes acceptance of the revised Terms.
+            </p>
+            <p style="margin-bottom: 0;">
+              <strong>Harrison AI Agents / Harrison Arbitrage LLC</strong><br />
+              8063 Phirne Rd E, Glen Burnie, MD 21061<br />
+              Phone: 443-991-9896<br />
+              Email: <a href="mailto:info@harrisonaiagents.com" style="font-weight: 700;">info@harrisonaiagents.com</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <harrison-footer-cta
+        heading="Questions About Enterprise Terms or Harrison Relay Onboarding?"
+        subtext="Contact our team for custom Master Services Agreements, Data Processing Addenda, or multi-brand publishing architecture.">
+      </harrison-footer-cta>
+    </main>
+  </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | Harrison AI Agents</title>
-  <meta name="description" content="Data Protection, Paid Media Attribution, Telephony Voice Stream, Enterprise AI Governance, and Mobile App Privacy Standards for Harrison AI Agents." />
+  <meta name="description" content="Data Protection, Paid Media Attribution, Telephony Voice Stream, Enterprise AI Governance, Mobile App Privacy, and Social Media OAuth API Integrations (Harrison Relay) for Harrison AI Agents." />
   <script>
     (function() {
       const savedTheme = localStorage.getItem('harrison-theme');
@@ -28,7 +28,7 @@
         <span class="eyebrow">Data Protection &amp; Privacy Standards</span>
         <h1 class="hero-title">PRIVACY POLICY &amp; AI DATA GOVERNANCE</h1>
         <p class="hero-tagline">
-          Effective Date: December 10, 2026 &bull; Harrison AI Agents, a registered trade name (DBA) of Harrison Arbitrage LLC (Legal Publisher, D-U-N-S 14-199-8871). We engineer every web platform, mobile application, paid media funnel, voice receptionist, and LLM workflow with strict data minimization and cryptographic security.
+          Effective Date: December 22, 2026 &bull; Harrison AI Agents, a registered trade name (DBA) of Harrison Arbitrage LLC (Legal Publisher, D-U-N-S 14-199-8871). We engineer every web platform, mobile application, social publishing integration (Harrison Relay), paid media funnel, voice receptionist, and LLM workflow with strict data minimization and cryptographic security. See also our <a href="terms.html" style="font-weight: 700;">Terms of Service</a>.
         </p>
       </section>
 
@@ -45,7 +45,7 @@
             <ul class="card-list">
               <li><strong>Direct Business Inquiries:</strong> Name, organization, work email, phone number, and project specifications submitted via our contact and onboarding forms.</li>
               <li><strong>Technical Telemetry:</strong> Non-invasive browser preferences (such as local Light/Dark theme state), IP-level security logs, and aggregate site performance metrics.</li>
-              <li><strong>Client System Credentials:</strong> Scoped API keys and webhook tokens provided during onboarding, stored strictly in encrypted secret vaults.</li>
+              <li><strong>Client System Credentials:</strong> Scoped API keys, webhook tokens, and OAuth 2.0 tokens provided during onboarding, stored strictly in encrypted secret vaults.</li>
             </ul>
           </div>
 
@@ -124,6 +124,42 @@
               <li><strong>100% On-Device Storage &amp; Encryption:</strong> All ColdLedger vault records, scanned receipts, Explanation of Benefits (EOB) documents, and imported bank files remain exclusively on your device inside local IndexedDB storage, encrypted locally using AES-GCM and PBKDF2-SHA-256 keys derived from your device passphrase. ColdLedger enforces a zero-egress network policy with no external analytics, advertising SDKs, or cloud sync servers.</li>
               <li><strong>Device Permissions:</strong> Camera, photo library, or motion/orientation permissions are requested solely when you actively scan a document, attach a photo, or use a field measurement tool. Captured media is processed locally on your device and never uploaded to our servers.</li>
               <li><strong>User Control &amp; Data Deletion:</strong> Because no user accounts or cloud databases exist on our servers, you have total control over your data at all times. You may export a local JSON backup or permanently erase all stored records inside the app&rsquo;s Settings menu, by clearing your browser/app storage, or by uninstalling the app from your device.</li>
+            </ul>
+          </div>
+
+          <!-- Clause 8 -->
+          <div class="card" id="harrison-relay" style="grid-column: 1 / -1;">
+            <span class="card-number">CLAUSE 08</span>
+            <h3 class="card-title">8. Social Publishing &amp; OAuth API Integrations (Harrison Relay)</h3>
+            <p>
+              <strong>Harrison Relay</strong> is a commercial B2B social publishing service operated by <strong>Harrison Arbitrage LLC (DBA Harrison AI Agents)</strong> that enables authorized business clients to connect their own social and workspace accounts via official 3-legged OAuth 2.0 flows:
+            </p>
+            <ul class="card-list">
+              <li><strong>Authorized Platform Scopes:</strong> With explicit client authorization, Harrison Relay requests only least-privilege OAuth scopes needed to validate, schedule, publish, and audit client-approved organic content on <strong>LinkedIn</strong> (Company Pages and authorized profiles), <strong>Meta</strong> (Facebook Pages and Instagram Business accounts), and <strong>Google Workspace</strong> (designated Drive publish queues, Sheets, and Calendar audit logs).</li>
+              <li><strong>OAuth Token Isolation &amp; Encryption:</strong> Client OAuth access tokens and refresh tokens are strictly tenant-isolated, never shared across clients, never exposed in browser-side code or public logs, transmitted exclusively over <strong>TLS 1.3</strong>, and encrypted at rest using <strong>AES-256</strong> inside managed cloud secret vaults.</li>
+              <li><strong>Client Content &amp; Platform Member-Data Restrictions:</strong> Staged media, captions, scheduling metadata, and authorized Page analytics or social interaction data are processed solely to deliver the publishing and audit service to the owning client. We <strong>never</strong> sell, export, transfer to third parties, merge with external or CRM datasets, use for lead generation or ad-targeting enrichment, or use platform member data or client content to train AI models.</li>
+              <li><strong>Platform-Compliant Data Retention Schedule:</strong>
+                <ul>
+                  <li><strong>Cached Social Platform Member Data:</strong> Any temporarily cached LinkedIn member profile data is purged within <strong>24 hours</strong>, and member social activity data is purged within <strong>48 hours</strong>, in accordance with LinkedIn Marketing API Data Storage Requirements.</li>
+                  <li><strong>OAuth Tokens &amp; Staging Assets:</strong> Revoked or expired OAuth tokens are purged immediately upon disconnection or client offboarding; temporary media staging objects are automatically purged after publication.</li>
+                  <li><strong>Publishing Audit Metadata:</strong> Post timestamps, delivery status, and idempotency records are retained only for active service delivery and deleted upon client request or offboarding.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Clause 9 -->
+          <div class="card" id="data-deletion" style="grid-column: 1 / -1;">
+            <span class="card-number">CLAUSE 09</span>
+            <h3 class="card-title">9. Revoking Platform Access &amp; Data Deletion Instructions</h3>
+            <p>
+              Clients and end users may revoke Harrison Relay&rsquo;s OAuth access at any time directly through the connected platform or by contacting us to request permanent deletion of all associated tenant data:
+            </p>
+            <ul class="card-list">
+              <li><strong>Revoke on LinkedIn:</strong> Open LinkedIn &rarr; <em>Settings &amp; Privacy</em> &rarr; <em>Data privacy</em> &rarr; <em>Other applications</em> &rarr; <em>Permitted services</em> &rarr; select <strong>Harrison Relay</strong> &rarr; click <strong>Remove</strong>.</li>
+              <li><strong>Revoke on Meta (Facebook &amp; Instagram):</strong> Open Facebook <em>Settings &amp; Privacy</em> &rarr; <em>Settings</em> &rarr; <em>Business Integrations</em> &rarr; select <strong>Harrison Relay</strong> &rarr; click <strong>Remove</strong>.</li>
+              <li><strong>Revoke on Google Workspace:</strong> Open your <em>Google Account</em> &rarr; <em>Security</em> &rarr; <em>Your connections to third-party apps &amp; services</em> &rarr; select <strong>Harrison Relay</strong> &rarr; click <strong>Delete all connections</strong>.</li>
+              <li><strong>Direct Deletion Request &amp; SLA:</strong> To request immediate token purge and complete deletion of all Harrison Relay tenant credentials, queued payloads, audit logs, and cached platform data, email <a href="mailto:info@harrisonaiagents.com" style="font-weight: 700;">info@harrisonaiagents.com</a> with the subject line <code>Data Deletion Request</code> (or call <strong>443-991-9896</strong> or write to <strong>8063 Phirne Rd E, Glen Burnie, MD 21061</strong>). We immediately revoke and purge stored OAuth tokens upon verification and permanently delete all remaining associated tenant records within <strong>30 calendar days</strong>, retaining only billing or tax records strictly required by law.</li>
             </ul>
           </div>
         </div>

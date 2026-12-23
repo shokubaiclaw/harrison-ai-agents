@@ -110,38 +110,34 @@
           <h2 class="section-title">Supported Formats, Triggers & Delivery Targets</h2>
         </div>
 
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Pipeline Stage</th>
-                <th>Supported Protocols &amp; Formats</th>
-                <th>Orchestration &amp; Compute Layer</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ingest Triggers</strong></td>
-                <td>AWS S3, Google Cloud Storage, Google Drive, Dropbox, Frame.io Webhooks, Twilio Call Recordings</td>
-                <td>Event-driven webhook listeners &amp; automated queue workers</td>
-              </tr>
-              <tr>
-                <td><strong>Input / Output Codecs</strong></td>
-                <td>MP4 (H.264 / H.265 HEVC), MOV (ProRes), WebM, WAV, FLAC, MP3, AAC, SRT/VTT</td>
-                <td>Hardware-accelerated FFmpeg (NVENC) + TensorRT GPU nodes</td>
-              </tr>
-              <tr>
-                <td><strong>AI Model Layer</strong></td>
-                <td>Whisper Large-v3 Turbo, Gemini 3.1 Pro Native Audio/Video, DeepFilterNet, Real-ESRGAN</td>
-                <td>Hybrid Tier 2 Cloud APIs or Tier 3 Self-Hosted GPU Clusters</td>
-              </tr>
-              <tr>
-                <td><strong>Automated Delivery</strong></td>
-                <td>Direct push to Meta/Google Ad Manager drafts, YouTube API, Slack/Teams review channels, or DAM storage</td>
-                <td>REST API callbacks with full job-status telemetry</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-number">01 • INGEST TRIGGERS</span>
+            <div class="card-meta">Orchestration: Event-Driven Webhook Listeners &amp; Queue Workers</div>
+            <h3 class="card-title">Automated Storage &amp; Recording Intake</h3>
+            <p>Connects directly to AWS S3, Google Cloud Storage, Google Drive, Dropbox, Frame.io Webhooks, and Twilio Call Recordings—triggering jobs the second raw media lands.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">02 • INPUT / OUTPUT CODECS</span>
+            <div class="card-meta">Compute: Hardware-Accelerated FFmpeg (NVENC) + TensorRT GPU Nodes</div>
+            <h3 class="card-title">Broadcast &amp; Social Codec Support</h3>
+            <p>Processes MP4 (H.264 / H.265 HEVC), MOV (ProRes), WebM, WAV, FLAC, MP3, AAC, and SRT/VTT subtitle tracks at GPU-accelerated speed.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">03 • AI MODEL LAYER</span>
+            <div class="card-meta">Deployment: Hybrid Tier 2 Cloud APIs or Tier 3 Self-Hosted GPU Clusters</div>
+            <h3 class="card-title">Neural Transcription, Denoising &amp; Upscaling</h3>
+            <p>Combines Whisper Large-v3 Turbo, Gemini 3.1 Pro Native Audio/Video, DeepFilterNet, and Real-ESRGAN for studio-grade post-production without manual editing.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">04 • AUTOMATED DELIVERY</span>
+            <div class="card-meta">Telemetry: REST API Callbacks &amp; Full Job-Status Logging</div>
+            <h3 class="card-title">Direct Channel &amp; Queue Distribution</h3>
+            <p>Pushes finished assets directly to Meta/Google Ad Manager drafts, YouTube API, Slack/Teams review channels, DAM storage, or your <strong>02 // Harrison Relay</strong> Drive queue.</p>
+          </div>
         </div>
       </section>
 

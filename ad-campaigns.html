@@ -113,43 +113,34 @@
           </p>
         </div>
 
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Funnel Stage</th>
-                <th>System Component</th>
-                <th>Payload / Event Action</th>
-                <th>Business Outcome</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Ad Click / Call Extension</strong></td>
-                <td>Google / Meta / LinkedIn Ad Engine</td>
-                <td>Captures <code>gclid</code> / <code>fbclid</code> + campaign UTM metadata on landing page or call router</td>
-                <td>100% source attribution clarity</td>
-              </tr>
-              <tr>
-                <td><strong>2. Instant Engagement</strong></td>
-                <td>On-Site Assistant or Outbound Voice Agent</td>
-                <td>Initiates conversational screening within &lt;15s via WebSocket or Twilio SIP trunk</td>
-                <td>Eliminates cold leads &amp; competitor shopping</td>
-              </tr>
-              <tr>
-                <td><strong>3. Live Qualification &amp; Booking</strong></td>
-                <td>REST Calendar &amp; CRM Integration</td>
-                <td>Executes <code>check_qualification_criteria()</code> &amp; <code>reserve_booking_slot()</code></td>
-                <td>Sales team only speaks with qualified, booked prospects</td>
-              </tr>
-              <tr>
-                <td><strong>4. Algorithmic Feedback Loop</strong></td>
-                <td>Server-Side Conversion API (CAPI)</td>
-                <td>Fires verified <code>Schedule</code> / <code>QualifiedLead</code> event with deal value back to ad platform</td>
-                <td>Ad algorithms automatically optimize for buyers, lowering CPA</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-number">01 • AD CLICK / CALL EXTENSION</span>
+            <div class="card-meta">System: Google / Meta / LinkedIn Ad Engine</div>
+            <h3 class="card-title">100% Source Attribution Clarity</h3>
+            <p>Captures <code>gclid</code> / <code>fbclid</code> and campaign UTM metadata directly on your landing page or call router the instant a prospect clicks or dials.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">02 • INSTANT ENGAGEMENT</span>
+            <div class="card-meta">System: On-Site Assistant or Outbound Voice Agent</div>
+            <h3 class="card-title">Zero Cold Leads or Competitor Shopping</h3>
+            <p>Initiates natural conversational screening in under 15 seconds via WebSocket chat or Twilio SIP trunk before the prospect leaves the page.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">03 • LIVE QUALIFICATION &amp; BOOKING</span>
+            <div class="card-meta">System: REST Calendar &amp; CRM Integration</div>
+            <h3 class="card-title">Qualified, Booked Prospects Only</h3>
+            <p>Executes <code>check_qualification_criteria()</code> and <code>reserve_booking_slot()</code> in real time so your team only speaks with vetted, scheduled buyers.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">04 • ALGORITHMIC FEEDBACK LOOP</span>
+            <div class="card-meta">System: Server-Side Conversion API (CAPI)</div>
+            <h3 class="card-title">Lower CPA Through Buyer Optimization</h3>
+            <p>Fires verified <code>Schedule</code> and <code>QualifiedLead</code> events with deal value back to the ad platform so algorithms optimize automatically for real buyers.</p>
+          </div>
         </div>
       </section>
 

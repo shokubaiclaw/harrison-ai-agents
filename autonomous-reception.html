@@ -118,43 +118,43 @@
           </p>
         </div>
 
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>AI Tool / Function Name</th>
-                <th>HTTP Method &amp; Endpoint</th>
-                <th>Execution Trigger &amp; Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>lookup_guest_by_phone()</code></td>
-                <td><code>GET /api/v1/customers?phone={caller_id}</code></td>
-                <td>Fires immediately on call connect using Twilio Caller ID to greet returning clients by name and load past preferences.</td>
-              </tr>
-              <tr>
-                <td><code>get_service_catalog()</code></td>
-                <td><code>GET /api/v1/services</code></td>
-                <td>Retrieves active service offerings, durations, pricing tiers, and qualification rules.</td>
-              </tr>
-              <tr>
-                <td><code>get_provider_slots()</code></td>
-                <td><code>GET /api/v1/availability?date={iso}&amp;provider_id={id}</code></td>
-                <td>Queries real-time calendar openings for specific specialists, staff members, or resource rooms.</td>
-              </tr>
-              <tr>
-                <td><code>reserve_booking_slot()</code></td>
-                <td><code>POST /api/v1/bookings/hold</code></td>
-                <td>Places a temporary lock on a requested time slot while the caller confirms final details.</td>
-              </tr>
-              <tr>
-                <td><code>confirm_and_send_sms()</code></td>
-                <td><code>POST /api/v1/bookings/confirm</code></td>
-                <td>Commits the appointment to the database, triggers an automated SMS calendar invite, and logs the call summary in the CRM.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-number">TOOL 01 • CALLER RECOGNITION</span>
+            <div class="card-meta"><code>GET /api/v1/customers?phone={caller_id}</code></div>
+            <h3 class="card-title"><code>lookup_guest_by_phone()</code></h3>
+            <p>Fires immediately on call connect using Twilio Caller ID to greet returning clients by name and load past service preferences.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">TOOL 02 • SERVICE CATALOG</span>
+            <div class="card-meta"><code>GET /api/v1/services</code></div>
+            <h3 class="card-title"><code>get_service_catalog()</code></h3>
+            <p>Retrieves active service offerings, appointment durations, pricing tiers, and business qualification rules in real time.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">TOOL 03 • LIVE AVAILABILITY</span>
+            <div class="card-meta"><code>GET /api/v1/availability?date={iso}&amp;provider_id={id}</code></div>
+            <h3 class="card-title"><code>get_provider_slots()</code></h3>
+            <p>Queries live calendar openings for specific specialists, staff members, or resource rooms while the caller is on the line.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-number">TOOL 04 • SLOT HOLD</span>
+            <div class="card-meta"><code>POST /api/v1/bookings/hold</code></div>
+            <h3 class="card-title"><code>reserve_booking_slot()</code></h3>
+            <p>Places an atomic temporary lock on the caller's requested time slot while confirming final contact and service details.</p>
+          </div>
+        </div>
+
+        <div style="max-width: 740px; margin: 1.5rem auto 0;">
+          <div class="card">
+            <span class="card-number">TOOL 05 • CONFIRMATION &amp; CRM SYNC</span>
+            <div class="card-meta"><code>POST /api/v1/bookings/confirm</code></div>
+            <h3 class="card-title"><code>confirm_and_send_sms()</code></h3>
+            <p>Commits the appointment to the database, dispatches an automated SMS calendar invite to the caller, and logs the structured call summary in your CRM.</p>
+          </div>
         </div>
       </section>
 

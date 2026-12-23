@@ -726,29 +726,103 @@
           </div>
         </div>
 
-        <!-- ================= STAGE 3: ASSETS, SOCIAL & AI_OPS EXPORT ================= -->
+        <!-- ================= STAGE 3: ASSETS, META BUSINESS, LINKEDIN & AI_OPS EXPORT ================= -->
         <div class="form-section" id="section-3">
-          <h2 class="section-title">Stage 03 // Media Manifest, Social &amp; Scope Notes</h2>
-          <p class="section-desc">Logs exact repo media filenames, optional social handles, and sitemap notes before compiling AI_Ops-ready handoff specs.</p>
+          <h2 class="section-title">Stage 03 // Media Manifest, Meta Business, LinkedIn &amp; Scope</h2>
+          <p class="section-desc">Logs exact repo media filenames, Meta Business Account (Facebook Page + Instagram + Portfolio) handoff data, optional LinkedIn Company Page add-on fields, and sitemap notes before compiling AI_Ops-ready specs.</p>
 
           <div class="form-group">
             <label for="media-manifest">Exact Repo Media Filenames (One per line or comma-separated)</label>
             <textarea id="media-manifest" rows="3" placeholder="Loftus_Logo.png&#10;Loftus_Hero_Dark.jpg&#10;Loftus_Hero_Light.jpg&#10;Loftus_Conduit_Dark.jpg&#10;Loftus_Schematic_Light.jpg"></textarea>
           </div>
 
+          <h3 style="color: var(--accent-gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 0.75rem;">Meta Business Account (Facebook Page + Instagram + Portfolio)</h3>
+
           <div class="grid-2">
             <div class="form-group">
-              <label for="ig-handle-1">Primary Social / Instagram Handle</label>
-              <input type="text" id="ig-handle-1" placeholder="@handle (leave blank if none)" />
+              <label for="meta-portfolio-status">Meta Business Account Scope / Status</label>
+              <select id="meta-portfolio-status">
+                <option value="New Full Build (Portfolio + FB Page + IG Business)">New Full Build (Portfolio + FB Page + IG Business)</option>
+                <option value="Partial Build (Existing IG — Needs FB Page & Portfolio)">Partial Build (Existing IG — Needs FB Page &amp; Portfolio)</option>
+                <option value="Existing Portfolio — Needs Partner Access & Linking">Existing Portfolio — Needs Partner Access &amp; Linking</option>
+                <option value="Standalone Meta Business Setup ($249)">Standalone Meta Business Setup ($249)</option>
+                <option value="Not Requested / Declined">Not Requested / Declined</option>
+              </select>
             </div>
             <div class="form-group">
-              <label for="ig-handle-2">Secondary / LinkedIn Handle</label>
-              <input type="text" id="ig-handle-2" placeholder="Optional backup or LinkedIn slug" />
+              <label for="meta-portfolio-id">Existing Meta Business Portfolio ID (If Any)</label>
+              <input type="text" id="meta-portfolio-id" placeholder="Numeric Business Portfolio ID (leave blank if new)" />
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="ig-bio">Executive Tagline / Bio Copy *</label>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="meta-owner-fb-email">Client Personal Facebook Login Email (Full Control Owner)</label>
+              <input type="email" id="meta-owner-fb-email" placeholder="owner@personal-or-work-email.com (real FB profile required)" />
+            </div>
+            <div class="form-group">
+              <label for="fb-page-url">Existing Facebook Business Page URL (If Any)</label>
+              <input type="text" id="fb-page-url" placeholder="https://facebook.com/yourbusiness (leave blank if new)" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ig-handle-1">Instagram Business Handle</label>
+              <input type="text" id="ig-handle-1" placeholder="@handle (desired or existing)" />
+            </div>
+            <div class="form-group">
+              <label for="meta-verification-doc">Meta Business Verification Primary Document</label>
+              <select id="meta-verification-doc">
+                <option value="State Articles of Organization / Entity Filing">State Articles of Organization / Entity Filing</option>
+                <option value="IRS EIN CP 575 G Notice">IRS EIN CP 575 G Notice</option>
+                <option value="D-U-N-S Number + State Filing">D-U-N-S Number + State Filing</option>
+                <option value="Business Verification Deferred">Business Verification Deferred</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="meta-legal-address">Exact Legal Address (Must Match Primary Verification Doc Verbatim)</label>
+              <input type="text" id="meta-legal-address" placeholder="Include exact unit/suite (e.g., 1210 Marda Ln, 1/2, Annapolis, MD 21403)" />
+            </div>
+            <div class="form-group">
+              <label for="meta-duns-number">D-U-N-S Number (Optional)</label>
+              <input type="text" id="meta-duns-number" placeholder="XX-XXX-XXXX (optional — not required to create Portfolio)" />
+            </div>
+          </div>
+
+          <h3 style="color: var(--accent-gold); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 1.5rem 0 0.75rem;">Optional B2B Add-On: LinkedIn Company Page</h3>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="linkedin-addon-status">LinkedIn Company Page Add-On</label>
+              <select id="linkedin-addon-status">
+                <option value="Not Requested (Standard Local Business)">Not Requested (Standard Local Business)</option>
+                <option value="Add-On Requested — New Company Page ($149 Bundled / $199 Standalone)">Add-On Requested — New Company Page ($149 Bundled / $199 Standalone)</option>
+                <option value="Add-On Requested — Claim & Optimize Existing Page">Add-On Requested — Claim &amp; Optimize Existing Page</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ig-handle-2">LinkedIn Company Page Vanity Slug / URL</label>
+              <input type="text" id="ig-handle-2" placeholder="linkedin.com/company/your-slug (optional)" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="linkedin-super-admin">Client Personal LinkedIn Profile URL (For Super Admin Handoff)</label>
+              <input type="text" id="linkedin-super-admin" placeholder="https://linkedin.com/in/owner-profile" />
+            </div>
+            <div class="form-group">
+              <label for="linkedin-specialties">LinkedIn Industry &amp; Specialties (Up to 20 Keywords)</label>
+              <input type="text" id="linkedin-specialties" placeholder="Commercial Construction, Site Development, Residential Remodeling" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="ig-bio">Executive Tagline / Bio Copy * (150 chars max for IG / 120 chars for LinkedIn Tagline)</label>
             <textarea id="ig-bio" rows="2" placeholder="Commercial Site Development & Underground Commercial Utility Conduit | Crownsville, MD" required></textarea>
           </div>
 
@@ -1088,8 +1162,10 @@
         'office-location', 'nav-architecture', 'theme-engine', 'payment-method-pref',
         'visual-motifs', 'prohibited-colors', 'public-phone', 'recovery-phone',
         'email-prefix', 'sender-display-name', 'recovery-email', 'inbox-arch',
-        'auto-responder-text', 'media-manifest', 'ig-handle-1', 'ig-handle-2',
-        'ig-bio', 'reference-notes'
+        'auto-responder-text', 'media-manifest', 'meta-portfolio-status', 'meta-portfolio-id',
+        'meta-owner-fb-email', 'fb-page-url', 'ig-handle-1', 'meta-verification-doc',
+        'meta-legal-address', 'meta-duns-number', 'linkedin-addon-status', 'ig-handle-2',
+        'linkedin-super-admin', 'linkedin-specialties', 'ig-bio', 'reference-notes'
       ];
 
       function saveDraft() {
@@ -1194,8 +1270,18 @@
           autoResponder: noEmail ? FACT_MISSING : valOrMissing('auto-responder-text'),
           mediaAssets,
           mediaManifestText: mediaAssets.length ? mediaAssets.join(', ') : FACT_MISSING,
+          metaPortfolioStatus: document.getElementById('meta-portfolio-status').value,
+          metaPortfolioId: valOrMissing('meta-portfolio-id'),
+          metaOwnerFbEmail: valOrMissing('meta-owner-fb-email'),
+          fbPageUrl: valOrMissing('fb-page-url'),
           igHandle1: valOrMissing('ig-handle-1'),
+          metaVerificationDoc: document.getElementById('meta-verification-doc').value,
+          metaLegalAddress: valOrMissing('meta-legal-address'),
+          metaDunsNumber: valOrMissing('meta-duns-number'),
+          linkedinAddonStatus: document.getElementById('linkedin-addon-status').value,
           igHandle2: valOrMissing('ig-handle-2'),
+          linkedinSuperAdmin: valOrMissing('linkedin-super-admin'),
+          linkedinSpecialties: valOrMissing('linkedin-specialties'),
           igBio: valOrMissing('ig-bio'),
           referenceNotes: valOrMissing('reference-notes')
         };
@@ -1234,8 +1320,23 @@
           `- Inbox Architecture: ${d.inboxArch}`,
           `- Sender Display Name: ${d.senderName}`,
           `- Auto-Responder: ${d.autoResponder}`,
-          `- Primary Social Handle: ${d.igHandle1}`,
-          `- Secondary Social Handle: ${d.igHandle2}`,
+          '',
+          '# Meta Business Account (Facebook Page + Instagram + Portfolio)',
+          `- Meta Scope / Status: ${d.metaPortfolioStatus}`,
+          `- Meta Business Portfolio ID: ${d.metaPortfolioId}`,
+          `- Client Personal FB Login Email (Owner): ${d.metaOwnerFbEmail}`,
+          `- Existing Facebook Page URL: ${d.fbPageUrl}`,
+          `- Instagram Business Handle: ${d.igHandle1}`,
+          `- Primary Verification Document: ${d.metaVerificationDoc}`,
+          `- Exact Legal Address (Doc Match): ${d.metaLegalAddress}`,
+          `- D-U-N-S Number (Optional): ${d.metaDunsNumber}`,
+          '',
+          '# Optional B2B Add-On: LinkedIn Company Page',
+          `- LinkedIn Add-On Status: ${d.linkedinAddonStatus}`,
+          `- LinkedIn Company Slug / URL: ${d.igHandle2}`,
+          `- Client LinkedIn Profile (Super Admin): ${d.linkedinSuperAdmin}`,
+          `- LinkedIn Industry & Specialties: ${d.linkedinSpecialties}`,
+          '',
           `- Executive Tagline / Bio: ${d.igBio}`,
           `- Sitemap & Technical Notes: ${d.referenceNotes}`,
           '--- END COPY ---'
@@ -1317,16 +1418,20 @@
           'GitHubRepo', 'NavArchitecture', 'ThemeEngine', 'PaymentProtocol',
           'Palette', 'ProhibitedColors', 'VisualMotifs', 'PublicPhone',
           'RecoveryPhone', 'PrimaryEmail', 'SenderName', 'RecoveryEmail',
-          'InboxArch', 'MediaAssets', 'SocialHandle1', 'SocialHandle2',
-          'ExecutiveBio', 'ReferenceNotes'
+          'InboxArch', 'MediaAssets', 'MetaPortfolioStatus', 'MetaPortfolioId',
+          'MetaOwnerFbEmail', 'FacebookPageUrl', 'InstagramHandle', 'MetaVerificationDoc',
+          'MetaLegalAddress', 'MetaDunsNumber', 'LinkedInAddonStatus', 'LinkedInSlug',
+          'LinkedInSuperAdmin', 'LinkedInSpecialties', 'ExecutiveBio', 'ReferenceNotes'
         ];
         const values = [
           d.generatedDate, d.businessName, d.ownerName, d.officeLocation, d.domain1, d.domain2,
           d.githubRepo, d.navArchitecture, d.themeEngine, d.paymentPref,
           d.paletteFormatted, d.prohibitedColors, d.visualMotifs, d.publicPhone,
           d.recoveryPhone, d.primaryEmail, d.senderName, d.recoveryEmail,
-          d.inboxArch, d.mediaManifestText, d.igHandle1, d.igHandle2,
-          d.igBio, d.referenceNotes
+          d.inboxArch, d.mediaManifestText, d.metaPortfolioStatus, d.metaPortfolioId,
+          d.metaOwnerFbEmail, d.fbPageUrl, d.igHandle1, d.metaVerificationDoc,
+          d.metaLegalAddress, d.metaDunsNumber, d.linkedinAddonStatus, d.igHandle2,
+          d.linkedinSuperAdmin, d.linkedinSpecialties, d.igBio, d.referenceNotes
         ];
         const csv = headers.map(escapeCsvCell).join(',') + '\n' + values.map(escapeCsvCell).join(',') + '\n';
         triggerDownload(csv, 'text/csv;charset=utf-8', `${slug}_crm_row.csv`);
@@ -1366,9 +1471,17 @@
   <p><strong>Sender Display:</strong> ${escapeHtml(d.senderName)} | <strong>Inbox:</strong> ${escapeHtml(d.inboxArch)}</p>
   <p><strong>Recovery Email:</strong> ${escapeHtml(d.recoveryEmail)}</p>
   <p><strong>Auto-Responder:</strong> ${escapeHtml(d.autoResponder)}</p>
-  <h2>3. Media Manifest &amp; Scope</h2>
+  <h2>3. Meta Business Account (Facebook Page + Instagram + Portfolio)</h2>
+  <p><strong>Scope / Status:</strong> ${escapeHtml(d.metaPortfolioStatus)} | <strong>Portfolio ID:</strong> ${escapeHtml(d.metaPortfolioId)}</p>
+  <p><strong>Client FB Owner Email:</strong> ${escapeHtml(d.metaOwnerFbEmail)} | <strong>FB Page URL:</strong> ${escapeHtml(d.fbPageUrl)}</p>
+  <p><strong>Instagram Handle:</strong> ${escapeHtml(d.igHandle1)} | <strong>Verification Doc:</strong> ${escapeHtml(d.metaVerificationDoc)}</p>
+  <p><strong>Exact Legal Address:</strong> ${escapeHtml(d.metaLegalAddress)} | <strong>D-U-N-S:</strong> ${escapeHtml(d.metaDunsNumber)}</p>
+  <h2>4. Optional B2B Add-On: LinkedIn Company Page</h2>
+  <p><strong>Add-On Status:</strong> ${escapeHtml(d.linkedinAddonStatus)} | <strong>LinkedIn Slug:</strong> ${escapeHtml(d.igHandle2)}</p>
+  <p><strong>Client Super Admin Profile:</strong> ${escapeHtml(d.linkedinSuperAdmin)}</p>
+  <p><strong>Specialties:</strong> ${escapeHtml(d.linkedinSpecialties)}</p>
+  <h2>5. Media Manifest &amp; Scope</h2>
   <p><strong>Repo Media Assets:</strong> ${escapeHtml(d.mediaManifestText)}</p>
-  <p><strong>Social Handles:</strong> ${escapeHtml(d.igHandle1)} / ${escapeHtml(d.igHandle2)}</p>
   <p><strong>Executive Tagline / Bio:</strong> ${escapeHtml(d.igBio)}</p>
   <p><strong>Sitemap &amp; Technical Notes:</strong> ${escapeHtml(d.referenceNotes)}</p>
 </body>
